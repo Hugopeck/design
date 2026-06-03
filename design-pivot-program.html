@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12-Month Studio Launch Program</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #0f0d0b;
+    --bg: #f8f4ef;
+    --surface: #f0ebe2;
+    --border: #d8d0c4;
+    --muted: #7a7060;
+    --gold: #b8820a;
+    --p0-bg: #efede8; --p0-bd: #9a9080; --p0-tx: #3a3530;
+    --p1-bg: #fceee8; --p1-bd: #c04828; --p1-tx: #601808;
+    --p2-bg: #e4f5ee; --p2-bd: #1a9e6a; --p2-tx: #0a4030;
+    --p3-bg: #e8f0fb; --p3-bd: #2878cc; --p3-tx: #0c3878;
+    --p4-bg: #faecd8; --p4-bd: #b07814; --p4-tx: #5a3808;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 56px 40px 120px;
+  }
+
+  /* TYPOGRAPHY */
+  h1 { font-size: clamp(36px, 5.5vw, 68px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+  h1 em { font-style: italic; color: var(--gold); }
+  h2 { font-size: clamp(22px, 3vw, 34px); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 10px; }
+  h3 { font-size: 17px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .lead { font-size: 18px; font-style: italic; color: var(--muted); line-height: 1.8; margin-bottom: 40px; border-left: 2px solid var(--border); padding-left: 20px; }
+  .label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+  /* DIVIDERS */
+  .section { margin-top: 72px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 56px 0; }
+
+  /* STAT CARDS */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 36px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 16px; }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; color: var(--ink); margin-bottom: 4px; }
+  .stat-txt { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; line-height: 1.4; }
+
+  /* PHASE BANNERS */
+  .phase-banner { border-radius: 8px; padding: 20px 24px; margin: 48px 0 24px; }
+  .phase-banner h2 { margin-bottom: 4px; }
+  .phase-banner .desc { font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; margin-top: 8px; letter-spacing: 0.03em; }
+
+  /* MONTH CARDS */
+  .month-card { border-left: 3px solid var(--border); padding-left: 24px; margin-bottom: 40px; }
+  .month-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+  .month-num { font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 300; line-height: 1; }
+  .month-title { font-size: 20px; font-weight: 700; }
+  .month-intent { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 14px; font-style: italic; }
+  .month-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .month-section { background: var(--surface); border-radius: 8px; padding: 14px 16px; }
+  .month-section.full { grid-column: 1 / -1; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 8px; }
+  .section-body { font-size: 13px; line-height: 1.7; color: var(--ink); }
+  .section-body li { list-style: none; padding: 2px 0; }
+  .section-body li::before { content: '→ '; color: var(--muted); }
+  .deliver-box { border-radius: 8px; padding: 14px 16px; }
+  .mod-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .mod-tag { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; padding: 3px 7px; border-radius: 3px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+  .mod-tag.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* PHILOSOPHY GRID */
+  .principle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+  .principle { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 20px; }
+  .principle-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .principle-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* OS RHYTHM */
+  .rhythm-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 28px 0; }
+  .rhythm-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 16px; }
+
+  /* MATRIX */
+  .matrix-wrap { overflow-x: auto; margin: 28px 0; }
+  .matrix { border-collapse: collapse; width: 100%; min-width: 640px; font-family: 'IBM Plex Mono', monospace; }
+  .matrix th { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  .matrix th.row-h { text-align: left; padding-left: 0; }
+  .matrix td { font-size: 11px; padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--surface); vertical-align: middle; }
+  .matrix td.row-label { text-align: left; font-size: 10px; color: var(--muted); padding-left: 0; white-space: nowrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .dot-p { opacity: 1; }
+  .dot-s { opacity: 0.35; }
+
+  /* TECH STACK */
+  .tech-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 24px 0; }
+  .tech-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .tech-cat { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .tech-item { font-size: 12px; padding: 4px 0; border-top: 1px solid var(--surface); }
+  .tech-item:first-of-type { border-top: none; }
+  .tech-item strong { font-size: 12px; color: var(--ink); }
+  .tech-item span { display: block; font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  /* LAUNCH TARGETS */
+  .targets { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  .target-card { border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .target-card h3 { font-size: 13px; margin-bottom: 12px; }
+  .target-card li { list-style: none; font-size: 13px; padding: 4px 0; border-top: 1px solid var(--surface); color: var(--ink); }
+  .target-card li::before { content: '✓ '; color: var(--p2-bd); }
+  .target-card li:first-of-type { border-top: none; }
+
+  /* PHILOSOPHY BLOCK */
+  .argument { background: var(--ink); color: var(--bg); padding: 40px 44px; border-radius: 8px; margin: 40px 0; }
+  .argument p { font-size: 19px; font-style: italic; line-height: 1.7; font-weight: 400; }
+  .argument p strong { font-style: normal; color: #e8c870; }
+
+  footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  @media (max-width: 680px) {
+    body { padding: 36px 20px 80px; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .month-grid { grid-template-columns: 1fr; }
+    .principle-grid, .rhythm-grid, .tech-grid, .targets { grid-template-columns: 1fr; }
+    h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="eyebrow">Interior Design · Studio Launch Program · Persona-Designed · 2026–2027</div>
+<h1>12 Months to<br><em>Studio Launch</em></h1>
+<p class="lead">
+  A field manual for a mid-thirties creative entrepreneur — taste-native, location-independent, and already circling design through fashion, curation, or kids products — who wants to formalise what she already partly knows, fill the real gaps fast, and launch a billable studio without a degree, without a corporate career history, and without a large capital bet.
+</p>
+
+<div class="stat-row">
+  <div class="stat">
+    <div class="stat-num">12</div>
+    <div class="stat-txt">months to studio launch</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">M8</div>
+    <div class="stat-txt">first paid client target</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">90m</div>
+    <div class="stat-txt">focused blocks per day</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">0</div>
+    <div class="stat-txt">capital at risk in the model</div>
+  </div>
+</div>
+
+
+<!-- THE ARGUMENT -->
+<div class="argument">
+  <p>
+    You are not starting from zero. You spent years curating products for a design-adjacent brand — selecting pieces by aesthetic coherence, building a visual identity, sourcing internationally, presenting objects in a way that made people want to live with them. That is <strong>not adjacent to interior design. That is interior design, without the room.</strong> You studied colour, proportion, and visual presentation. You have lived inside family spaces for a decade and understand how children and parents actually inhabit them — not how designers imagine they do. What is missing is the formal vocabulary, the technical depth, and a business model that doesn't require a large capital bet upfront. <strong>This program closes those three gaps in 12 months.</strong>
+  </p>
+</div>
+
+
+<!-- PERSONA PROFILE -->
+<div class="section">
+  <div class="eyebrow">Who This Program Is For</div>
+  <h2>The persona this was<br>designed around</h2>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0;">
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 20px;">
+      <div class="label" style="color: var(--p2-tx);">What She Brings</div>
+      <ul style="list-style: none; font-size: 13px; color: var(--muted); line-height: 1.85; margin-top: 10px;">
+        <li>→ Ran a product-based brand in the design-adjacent space (home, kids, fashion, lifestyle) — built the eye, the sourcing instinct, the visual brand</li>
+        <li>→ International sourcing experience — dealt with suppliers, import logistics, and the gap between spec and reality</li>
+        <li>→ Education in fashion, visual arts, merchandising, or a related creative field — colour, presentation, and trend literacy already encoded</li>
+        <li>→ A decade living inside family spaces with children — behavioral and spatial knowledge most designers have to simulate</li>
+        <li>→ Entrepreneurial scar tissue — launched something, it didn't work as planned, survived it. That judgment cannot be taught.</li>
+        <li>→ Location-independent baseline — nomadic, expat, or untethered from a single geography by choice or circumstance</li>
+        <li>→ No corporate career history — which means no bad habits around billing time instead of value</li>
+      </ul>
+    </div>
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 20px;">
+      <div class="label" style="color: var(--p1-tx);">What the Program Must Provide</div>
+      <ul style="list-style: none; font-size: 13px; color: var(--muted); line-height: 1.85; margin-top: 10px;">
+        <li>→ The formal design vocabulary to name what she already intuitively does</li>
+        <li>→ Technical depth in construction and FF&E that the curating experience left out</li>
+        <li>→ A business model that requires zero inventory and near-zero capital — fixing the structural failure mode of the previous business</li>
+        <li>→ A remote-first workflow — Track B (global studio) is not a choice for this persona, it is the baseline</li>
+        <li>→ A path to first paid client by Month 8, not Month 12 — no salary backstop means the revenue clock is faster</li>
+        <li>→ A daily structure that works inside 60–90 minute focused windows around childcare and family logistics</li>
+        <li>→ Financial discipline principles that prevent the capital management mistakes that ended the first business</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background: var(--surface); border-left: 3px solid var(--gold); padding: 20px 24px; border-radius: 0 8px 8px 0; margin-top: 4px;">
+    <div class="label">The natural niche</div>
+    <p style="font-size: 14px; color: var(--ink); line-height: 1.7;">
+      This persona has a shortcut available that most designers work years to develop: <strong>deep, lived expertise in how families with young children actually inhabit spaces.</strong> Family home design — primary residences, children's rooms, flexible multi-use family spaces — is a natural starting specialisation. It allows the first 3 projects to draw from an existing personal network (other parents in similar life phases) and builds credibility from lived authority rather than credentials. This is not mandatory — but it is the fastest path to an early portfolio that feels coherent and specific.
+    </p>
+  </div>
+
+  <div style="background: var(--ink); color: var(--bg); border-radius: 8px; padding: 20px 24px; margin-top: 16px;">
+    <div class="label" style="color: #9a9888;">The structural fix</div>
+    <p style="font-size: 14px; font-style: italic; line-height: 1.7;">
+      The design service business has one critical structural advantage over the product import business: <strong>there is no inventory.</strong> No capital tied up in goods that may not sell. No single large import bet. The service is delivered and paid for before any significant cost is incurred. This program is built around a business model that requires no capital injection, no inventory risk, and no minimum order quantities — by design, not by accident.
+    </p>
+  </div>
+</div>
+
+
+<!-- LEARNING PHILOSOPHY -->
+<div class="section">
+  <div class="eyebrow">Part I — The Learning Philosophy</div>
+  <h2>Seven principles that<br>compress a three-year degree</h2>
+  <p style="color: var(--muted); font-size: 15px; margin-bottom: 24px; font-family: 'IBM Plex Mono', monospace;">These are not motivational. They are operational. Each changes how you spend time.</p>
+
+  <div class="principle-grid">
+    <div class="principle">
+      <div class="label">Popper's Conjecture</div>
+      <div class="principle-title">Every project is a hypothesis</div>
+      <div class="principle-body">Design is not self-expression — it is a proposed solution to a problem. The client's reaction is data, not rejection. Iterate faster than your ego allows. Knowledge grows by solving problems, not by accumulating information. Each project is an experiment; the outcome is the result.</div>
+    </div>
+
+    <div class="principle">
+      <div class="label">Retrieval over Review</div>
+      <div class="principle-title">Re-reading is the illusion of learning</div>
+      <div class="principle-body">The only learning that sticks is retrieval under pressure. Anki every day — 15 minutes, no exceptions. Every concept must be used in a real deliverable within 2 weeks of encountering it or it evaporates. The question to ask every evening: "Could I explain this to a client tomorrow?"</div>
+    </div>
+
+    <div class="principle">
+      <div class="label">Feynman's Proof</div>
+      <div class="principle-title">If you can't explain it simply, you don't know it</div>
+      <div class="principle-body">If you cannot explain why a sofa is well-made to someone who has never bought furniture, you don't know it yet. Use your public content as the Feynman test — explaining a concept forces clarity that passive study never creates. Every post you publish is a comprehension exam.</div>
+    </div>
+
+    <div class="principle">
+      <div class="label">Interleaving</div>
+      <div class="principle-title">Subjects should contaminate each other</div>
+      <div class="principle-body">A sourcing guide is simultaneously an FF&E deliverable, a communication design piece, and a business thinking exercise. A client intake document is psychology, communication, and briefing skills tested at once. Every deliverable in this program activates at least 3 modules. This is not efficiency — it is how expertise actually forms.</div>
+    </div>
+
+    <div class="principle">
+      <div class="label">Public Commitment</div>
+      <div class="principle-title">Every deliverable goes public</div>
+      <div class="principle-body">This is not vanity — it is accountability and compounding. Public work forces quality that private work never demands. It also builds the portfolio and the audience simultaneously. The portfolio does not exist at the end of the year; it has been building in public since Month 1. By Month 12, it has 12 months of evidence.</div>
+    </div>
+
+    <div class="principle">
+      <div class="label">Deutsch's Constructor</div>
+      <div class="principle-title">Skills are transformations, not facts</div>
+      <div class="principle-body">A skill is a reliable ability to transform inputs into outputs. A designer transforms a client brief, a spatial context, and a budget into a specified room. You are not accumulating knowledge — you are building transformation capability. Design the practice, not just the study. Each month has a thing to make, not just a thing to learn.</div>
+    </div>
+
+    <div class="principle" style="grid-column: 1 / -1;">
+      <div class="label">The Creative Entrepreneur Advantage</div>
+      <div class="principle-title">You have been doing this — without naming it</div>
+      <div class="principle-body">Selecting products for an aesthetic-coherent brand is FF&E intelligence. Dealing with international suppliers is supply chain literacy. Building a brand with a visual identity is communication design. Living in family spaces for a decade is behavioral spatial research. Fashion or merchandising training is colour theory and visual presentation applied to objects. This program does not teach you what you already know — it names it, extends it into rooms, and builds the technical depth that curation experience alone never forces you to develop.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- THE OPERATING SYSTEM -->
+<div class="section">
+  <div class="eyebrow">Part II — The Operating System</div>
+  <h2>The daily and weekly<br>rhythm that makes this work</h2>
+
+  <div class="rhythm-grid">
+    <div class="rhythm-card">
+      <div class="label">Daily — Every Day</div>
+      <h3>The 90-minute window</h3>
+      <ul style="list-style: none; font-size: 13px; color: var(--muted); line-height: 1.8;">
+        <li>→ 15 min Anki — first thing, before the house wakes. Non-negotiable. This is the one habit that does not move.</li>
+        <li>→ 60–90 min primary work — during school hours, activity time, or any consistent quiet window. Protect this slot.</li>
+        <li>→ 10 min end-of-day note in Obsidian: what did I learn, what confused me, what is tomorrow's question</li>
+        <li>→ One design thing noticed in the world — a material, a space, a sourcing find. Logged.</li>
+      </ul>
+    </div>
+    <div class="rhythm-card">
+      <div class="label">Weekly — Every Week</div>
+      <h3>The rhythm</h3>
+      <ul style="list-style: none; font-size: 13px; color: var(--muted); line-height: 1.8;">
+        <li>→ Weekdays: Anki + primary study in available window</li>
+        <li>→ One longer block per week (2–3 hrs) when family schedule allows — project work or deliverable creation</li>
+        <li>→ Sunday: review the week, plan the next week, draft or post content</li>
+        <li>→ One physical experience per week wherever you are: a market, a store, a space you've never been in</li>
+      </ul>
+    </div>
+    <div class="rhythm-card">
+      <div class="label">Monthly — Every Month</div>
+      <h3>The structure</h3>
+      <ul style="list-style: none; font-size: 13px; color: var(--muted); line-height: 1.8;">
+        <li>→ Weeks 1–2: Theory absorption + Anki deck building</li>
+        <li>→ Week 3: Hands-on exercise or project work</li>
+        <li>→ Week 4: Deliverable creation and publishing</li>
+        <li>→ From Month 4: always an active project running</li>
+        <li>→ Track B default: all projects assume remote delivery</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-top: 16px;">
+    <div class="label">The Track B Default</div>
+    <p style="font-size: 15px; font-style: italic; color: var(--ink);">
+      <strong>For this persona, Track B (Remote/Global studio) is not a choice — it is the starting assumption.</strong> Location-independent life means no local supplier relationships to build, no single city client network to cultivate. Every system in this program — LiDAR capture, remote intake, multi-tier sourcing, async presentation — is designed for this reality. The nomadic constraint is not a handicap; it is the design brief.
+    </p>
+  </div>
+
+  <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-top: 12px;">
+    <div class="label">The one rule above all rules</div>
+    <p style="font-size: 15px; font-style: italic; color: var(--ink);">
+      <strong>Project at all times.</strong> From Month 4 onward, there is always an active project. Theory is never learned in pure isolation again. Every abstract concept must have a concrete application within 2 weeks. If you are not making something, you are not learning — you are reading.
+    </p>
+  </div>
+</div>
+
+<hr>
+
+<!-- PHASE 0 -->
+<div class="eyebrow">Part III — The 12-Month Program</div>
+<div class="phase-banner" style="background: var(--p0-bg); border-left: 4px solid var(--p0-bd);">
+  <div class="label" style="color: var(--p0-tx);">Phase 0 · Weeks 1–3 (before Month 1)</div>
+  <h2 style="color: var(--p0-tx);">Orientation — Build Before You Build</h2>
+  <div class="desc" style="color: var(--p0-tx);">Install the learning infrastructure. Map the territory. Calibrate the eye. Set up every tool. Do not touch theory yet.</div>
+</div>
+
+<div class="month-card" style="border-left-color: var(--p0-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p0-tx);">00</div>
+    <div class="month-title">The Setup</div>
+  </div>
+  <div class="month-intent">You cannot learn efficiently without a learning system. Build it first.</div>
+
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p0-tx);">Read / Watch</div>
+      <div class="section-body">
+        <ul>
+          <li><em>The Eyes of the Skin</em> — Juhani Pallasmaa (the philosophy of sensory design)</li>
+          <li><em>Creative Confidence</em> — Tom & David Kelley (permission to begin)</li>
+          <li>10 hrs YouTube: furniture manufacturing (how sofas, chairs, tables are actually built)</li>
+          <li>Taste audit: save 100 images you love, 50 you hate — annotate each with a reason</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p0-tx);">Install & Configure</div>
+      <div class="section-body">
+        <ul>
+          <li>Anki (free) — spaced repetition. Install. Watch the 20-min intro tutorial. Build first empty deck.</li>
+          <li>Obsidian (free) — personal knowledge base. Set up a Design vault.</li>
+          <li>Figma (free tier) — watch DesignCourse beginner series (5 hrs)</li>
+          <li>Polycam app (iPhone LiDAR) — scan your own apartment immediately as first exercise</li>
+          <li>Planner 5D or Roomstyler (free) — lay out your own apartment as first spatial exercise</li>
+          <li>Canva Pro (~€15/mo) — your communication design tool</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section full">
+      <div class="section-label" style="color: var(--p0-tx);">Orientation Deliverable (Internal — not public)</div>
+      <div class="section-body">
+        <ul>
+          <li><strong>Skills mapping exercise — do this before touching any module.</strong> For each of the 10 modules, write what you already know from your previous experience. Map: your product curation experience → M05 (FF&E). Your brand-building → M07 (communication design) + M09 (portfolio). Your import/supplier work → supply chain section of M05. Your fashion or merchandising education → M02 (colour, material, proportion). Your years in family domestic spaces → M06 (human-centred). Do this before you feel ready. You will find you are not a beginner — you are an expert in an adjacent domain who needs vocabulary and technical depth, not a foundation.</li>
+          <li>Personal taste manifesto — 2 pages. What you love aesthetically and why. What you hate and why. Your visual biography. This is your north star for the year — you will return to it at Month 6 and Month 12.</li>
+          <li>Anki deck "Construction First Look" — 20 images of furniture joints, material textures, room types. Flash cards before you know the answers. This is a baseline test.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PHASE 1 -->
+<div class="phase-banner" style="background: var(--p1-bg); border-left: 4px solid var(--p1-bd);">
+  <div class="label" style="color: var(--p1-tx);">Phase 1 · Months 1–3</div>
+  <h2 style="color: var(--p1-tx);">Foundations — Learning to See</h2>
+  <div class="desc" style="color: var(--p1-tx);">Space · Colour · History. The grammar of interior design. Absorb the fundamentals through study, physical experience, and small public deliverables. No real client yet — but everything goes public.</div>
+</div>
+
+<!-- MONTH 1 -->
+<div class="month-card" style="border-left-color: var(--p1-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p1-tx);">01</div>
+    <div class="month-title">Spatial Grammar</div>
+  </div>
+  <div class="month-intent">Learning to perceive before learning to design. The eye before the hand.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Ching's <em>Architecture: Form, Space and Order</em> — Chapters 1–3</li>
+          <li>Edward Hall's proxemics — core chapter (freely available summaries)</li>
+          <li>YouTube: vernacular architecture and climate-responsive interiors (5 hrs)</li>
+          <li>Follow 20 new designers on Instagram — study their spatial decisions, not their aesthetics</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Analyze 5 spaces you know intimately (home, café, friend's apartment, workplace, favourite shop)</li>
+          <li>For each: sketch how people move through it, identify all light sources, map where you feel comfortable vs exposed</li>
+          <li>5 pages of annotated hand-drawn observations — messy is fine</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>Proxemics zones (intimate, personal, social, public — distances)</li>
+          <li>Spatial terms: datum, threshold, compression and release, prospect/refuge, bilateral symmetry, axis, hierarchy</li>
+          <li>Light types: direct, diffuse, reflected, transmitted. Natural light directions and quality by time of day</li>
+          <li>Target: 40 new cards this month</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p1-bg); border-left: 3px solid var(--p1-bd);">
+      <div class="section-label" style="color: var(--p1-tx);">Deliver — Public</div>
+      <div class="section-body">
+        <ul>
+          <li>Post 1: Annotated spatial diagram of a public space — hand-drawn or Canva. Written analysis of what works and what doesn't. The thinking is the content.</li>
+          <li>Post 2: "5 things I noticed about the light in my apartment today." Simple, observational, honest.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M01 Space</span>
+    <span class="mod-tag active">M03 History</span>
+    <span class="mod-tag">M02</span><span class="mod-tag">M04</span><span class="mod-tag">M05</span><span class="mod-tag">M06</span><span class="mod-tag">M07</span><span class="mod-tag">M08</span><span class="mod-tag">M09</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+<!-- MONTH 2 -->
+<div class="month-card" style="border-left-color: var(--p1-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p1-tx);">02</div>
+    <div class="month-title">The Eye — Colour, Texture, Material</div>
+  </div>
+  <div class="month-intent">Sensory training. Touch before sight. The physics of colour and the biography of materials.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Itten's colour wheel and temperature theory (free YouTube, 3 hrs)</li>
+          <li>Albers' <em>Interaction of Color</em> — first 5 exercises (Yale free online edition)</li>
+          <li>Material study: research 10 materials (limestone, linen, oak, plaster, brass, velvet, concrete, rattan, terracotta, porcelain) — how each is made, its surface properties, how it responds to light</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Physical material sampling: visit a tile shop, a fabric store, and an IKEA</li>
+          <li>Collect or photograph 25+ samples. Handle each one. Organize: warm/cool, matte/shiny, rough/smooth, heavy/light, transparent/opaque</li>
+          <li>Build a physical sample board or detailed digital catalogue — this is your first design tool</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>Colour: hue, value, chroma, simultaneous contrast, advancing/receding, undertone, warm vs cool neutrals</li>
+          <li>Material: reflectance, thermal mass, tactility, porosity, grain, sheen levels (matte, satin, semi-gloss, gloss)</li>
+          <li>Fabric: weave types (plain, twill, satin), thread count significance, natural vs synthetic properties</li>
+          <li>Target: 50 new cards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p1-bg); border-left: 3px solid var(--p1-bd);">
+      <div class="section-label" style="color: var(--p1-tx);">Deliver — Public</div>
+      <div class="section-body">
+        <ul>
+          <li>A colour + material palette for one real room: a volunteer's actual room (friend or family). Document the before, the logic behind each choice, the palette board. Post: "How I would rethink this room's palette — and why." This is your first real design judgment made public.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M02 Colour/Mat</span>
+    <span class="mod-tag active">M01 applied</span>
+    <span class="mod-tag active">M07 comms</span>
+    <span class="mod-tag">M03</span><span class="mod-tag">M04</span><span class="mod-tag">M05</span><span class="mod-tag">M06</span><span class="mod-tag">M08</span><span class="mod-tag">M09</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+<!-- MONTH 3 -->
+<div class="month-card" style="border-left-color: var(--p1-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p1-tx);">03</div>
+    <div class="month-title">History as Pattern Recognition</div>
+  </div>
+  <div class="month-intent">Design history is not decoration — it is a library of solved problems. Extract the patterns, not the styles.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Study 5 periods as problem-solving exercises: Classical, Arts & Crafts, Bauhaus, Mid-Century Modern, Memphis. For each: what problem was it solving? What is recurring vs period-specific?</li>
+          <li>Bryan Lawson's <em>How Designers Think</em> — Chapters 1–4</li>
+          <li>YouTube: Bauhaus documentary (2+ hrs). "Why is Modernism so Unpopular?" (any solid essay-length analysis)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Style identification audit: take 50 images saved from Months 1–2. For each: identify 2–3 historical influences. Write one sentence explaining the visual lineage.</li>
+          <li>This is taste becoming knowledge — the moment a visual preference becomes a named, traceable influence is the moment you can use it deliberately</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p1-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>Period markers: 5 visual identifiers per period</li>
+          <li>Key designers: 5 per period, with 1 signature work each</li>
+          <li>The 7 recurring grammar patterns (symmetry as status, threshold ritual, hearth anchor, overhead datum, compression before release, natural light alignment, material honesty)</li>
+          <li>Target: 40 new cards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p1-bg); border-left: 3px solid var(--p1-bd);">
+      <div class="section-label" style="color: var(--p1-tx);">Deliver — Public</div>
+      <div class="section-body">
+        <ul>
+          <li>"Design ancestry" post: take a contemporary space you love and trace its visual DNA back 3 generations. Who influenced the designer who influenced the designer? Make the lineage visible. This is research as content — it demonstrates historical knowledge in the most readable possible format.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M03 History</span>
+    <span class="mod-tag active">M02 applied</span>
+    <span class="mod-tag active">M07 narrative</span>
+    <span class="mod-tag">M01</span><span class="mod-tag">M04</span><span class="mod-tag">M05</span><span class="mod-tag">M06</span><span class="mod-tag">M08</span><span class="mod-tag">M09</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+
+<!-- PHASE 2 -->
+<div class="phase-banner" style="background: var(--p2-bg); border-left: 4px solid var(--p2-bd);">
+  <div class="label" style="color: var(--p2-tx);">Phase 2 · Months 4–6</div>
+  <h2 style="color: var(--p2-tx);">Skills — Building Technical Depth</h2>
+  <div class="desc" style="color: var(--p2-tx);">Construction · FF&E · Human-Centred Design · First Real Project. The vocabulary shifts from aesthetic to technical. Hands are now in real spaces and real supply chains. The first real client arrives at Month 6.</div>
+</div>
+
+<!-- MONTH 4 -->
+<div class="month-card" style="border-left-color: var(--p2-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p2-tx);">04</div>
+    <div class="month-title">Construction & Technical Foundations</div>
+  </div>
+  <div class="month-intent">Knowing how things are built is knowing what is possible — and what is not.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Module 04. YouTube: "How It's Made" furniture episodes (8+ hrs). Sofa frames, chair joinery, table bases.</li>
+          <li>Load-bearing vs partition walls — any architecture for interiors primer (free PDFs widely available)</li>
+          <li>Acoustics basics: RT60, absorption vs reflection — 2 hours of YouTube. Understand why open-plan concrete offices are acoustic nightmares.</li>
+          <li>Read product descriptions for 5 high-end furniture brands. Find and parse their material and construction language.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Do — The Construction Audit</div>
+      <div class="section-body">
+        <ul>
+          <li>Visit 3 furniture stores (one mass market, one mid-range, one premium or showroom)</li>
+          <li>For every sofa: press the seat (feel the spring system), look at the leg attachment (screwed vs mortised), ask about foam density</li>
+          <li>For every table: examine the joinery. Is it dowelled? Cam-locked? Mortise and tenon? Dovetail?</li>
+          <li>Photograph everything. Write 2 pages: "What 3 hours in furniture stores taught me about quality."</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>Joinery: mortise and tenon, dowel, cam-lock, dovetail, biscuit joint, tongue and groove</li>
+          <li>Upholstery: coil spring, sinuous spring, webbing, foam ILD rating (what is 33 ILD vs 45 ILD?), seat depth</li>
+          <li>Casegoods: solid wood, MDF, plywood, veneered MDF — differences and quality implications</li>
+          <li>Acoustic: RT60, NRC (Noise Reduction Coefficient), STC (Sound Transmission Class)</li>
+          <li>Target: 60 new cards — the biggest technical push of the program</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p2-bg); border-left: 3px solid var(--p2-bd);">
+      <div class="section-label" style="color: var(--p2-tx);">Deliver — Public</div>
+      <div class="section-body">
+        <ul>
+          <li>"How to evaluate a sofa in 10 minutes" — a practical, technical guide published publicly. Accessible language, expert knowledge underneath. This tests M04 + M07 simultaneously and will be the most searched post you've published yet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M04 Technical</span>
+    <span class="mod-tag active">M05 FF&E intro</span>
+    <span class="mod-tag active">M07 comms</span>
+    <span class="mod-tag active">M02 applied</span>
+    <span class="mod-tag">M01</span><span class="mod-tag">M03</span><span class="mod-tag">M06</span><span class="mod-tag">M08</span><span class="mod-tag">M09</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+<!-- MONTH 5 -->
+<div class="month-card" style="border-left-color: var(--p2-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p2-tx);">05</div>
+    <div class="month-title">FF&E — Sourcing, Supply Chains & The Mix</div>
+  </div>
+  <div class="month-intent">The sourcing intelligence. Knowing what to spend money on, where to find it, and how to mix tiers so each room feels intentional rather than priced.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Module 05 in full. Research: HAY, Muuto, Ferm Living — read their material descriptions, research their factories</li>
+          <li>Visit 1stDibs and study what separates "design" from "decoration" at high prices</li>
+          <li>YouTube: "How IKEA Designs Its Products." Any supply chain documentary (The Machinists, various logistics films)</li>
+          <li>Research: furniture lead times and import duty rates for your primary target market</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Build a complete 4-tier sourcing map for ONE room type in ONE target country: (a) factory-direct, (b) accessible global retail (IKEA, Zara Home, Article), (c) design-led brands that ship here, (d) local/regional sources</li>
+          <li>For each item: price, lead time, shipping cost to target market, quality notes, why this tier for this role in the room</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>Supply chain: MOQ, lead time, FOB, CIF, duty rate, trade discount, net pricing, markup, consignment</li>
+          <li>20 brand names by tier — you should be able to place any brand on the quality/price spectrum</li>
+          <li>The anchor piece principle: 1–2 pieces per room carry the design story. The rest supports. Never equal-distribute the budget.</li>
+          <li>Target: 50 new cards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p2-bg); border-left: 3px solid var(--p2-bd);">
+      <div class="section-label" style="color: var(--p2-tx);">Deliver — Public (This Month's Major Deliverable)</div>
+      <div class="section-body">
+        <ul>
+          <li>"How to furnish a [room type] in [your target country] at 3 price points" — a real, linked, researched guide with actual prices, actual suppliers, and reasoned tier decisions. This is simultaneously: an FF&E research deliverable, a communication design piece, and a business intelligence document. It is the most useful thing you've published. Future clients will find it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M05 FF&E</span>
+    <span class="mod-tag active">M04 applied</span>
+    <span class="mod-tag active">M07 major</span>
+    <span class="mod-tag active">M08 econ thinking</span>
+    <span class="mod-tag">M01</span><span class="mod-tag">M02</span><span class="mod-tag">M03</span><span class="mod-tag">M06</span><span class="mod-tag">M09</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+<!-- MONTH 6 -->
+<div class="month-card" style="border-left-color: var(--p2-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p2-tx);">06</div>
+    <div class="month-title">Human-Centred Design + First Real Project Begins</div>
+  </div>
+  <div class="month-intent">Designing for how people live, not how designers imagine they live. And your first real brief from a real person.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Kellert's biophilic 14 patterns (free PDF). Understand each as a design decision, not a concept.</li>
+          <li>Study 5 design studio websites — how do they structure their intake process? What questions do they ask?</li>
+          <li>Client psychology framework: ego-defending, ego-pursuing, intrinsic, newly-unlocked. Learn to identify which client you have within the first 10 minutes of a conversation.</li>
+          <li>Post-occupancy evaluation basics — any case study showing gap between design intent and actual use</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Conduct 3 practice client intake interviews (friends or family). Record them. Review: where did you project instead of listen? Where did you struggle to extract real information?</li>
+          <li>BEGIN first real volunteer project. Commit to a real person's real room. Run the full intake. Write the brief. Take or receive photos of the existing space (or LiDAR scan if accessible).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p2-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>14 biophilic patterns by name and design application example</li>
+          <li>The 4 client psychology profiles and their key signals in conversation</li>
+          <li>Activity mapping terms: dwell time, traffic line, focal point, visual weight, datum</li>
+          <li>Brief vocabulary: brief, concept, programme, brief vs programme distinction</li>
+          <li>Target: 35 new cards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p2-bg); border-left: 3px solid var(--p2-bd);">
+      <div class="section-label" style="color: var(--p2-tx);">Deliver — Public</div>
+      <div class="section-body">
+        <ul>
+          <li>Your refined intake questionnaire — published with an explanation of why each question matters and what it is trying to surface. This demonstrates design intelligence before any project is complete. It also functions as a lead magnet for future clients.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M06 Human</span>
+    <span class="mod-tag active">M01 applied</span>
+    <span class="mod-tag active">M08 partial</span>
+    <span class="mod-tag active">M07 questionnaire</span>
+    <span class="mod-tag">M02</span><span class="mod-tag">M03</span><span class="mod-tag">M04</span><span class="mod-tag">M05</span><span class="mod-tag">M09</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+
+<!-- PHASE 3 -->
+<div class="phase-banner" style="background: var(--p3-bg); border-left: 4px solid var(--p3-bd);">
+  <div class="label" style="color: var(--p3-tx);">Phase 3 · Months 7–9</div>
+  <h2 style="color: var(--p3-tx);">Practice — The Studio Starts to Exist</h2>
+  <div class="desc" style="color: var(--p3-tx);">Communication · Business · Portfolio. Real projects deliver. The studio infrastructure is built. The website goes live. The second project begins. The practice stops being theoretical.</div>
+</div>
+
+<!-- MONTH 7 -->
+<div class="month-card" style="border-left-color: var(--p3-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p3-tx);">07</div>
+    <div class="month-title">Design Communication + First Project Delivers</div>
+  </div>
+  <div class="month-intent">The tools of showing. And the first real proof of your capability — published, linked, permanent.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Module 07. Figma for Beginners (DesignCourse YouTube — free, 6 hrs). Complete it this month.</li>
+          <li>AI rendering: Midjourney prompting for interior renders OR Canva AI. Learn the prompt vocabulary: lighting type, camera angle, style modifier, material specification in prompts.</li>
+          <li>Study presentation structure: brief → concept rationale → sourcing → outcome. Analyze 5 design studio case studies for presentation architecture.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>COMPLETE first real project — full package: concept direction, mood board, spatial plan, sourcing document (tiered, linked, with rationale), presentation deck</li>
+          <li>Build your Figma presentation template — you will reuse this for every future project</li>
+          <li>Present to your volunteer client. Photograph the existing space carefully (before photos matter)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>AI image prompt vocabulary: photorealistic interior, f/2.8, 35mm, warm daylight, Scandinavian modern, textural depth — build a set of 20 modifiers that reliably improve your renders</li>
+          <li>Presentation structure sequence (can you narrate it without notes?)</li>
+          <li>Target: 25 new cards. You are now reviewing more than adding — this is correct.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p3-bg); border-left: 3px solid var(--p3-bd);">
+      <div class="section-label" style="color: var(--p3-tx);">Deliver — The Most Important Deliverable to Date</div>
+      <div class="section-body">
+        <ul>
+          <li>THE FIRST PUBLIC CASE STUDY. Not a mood board. Not a pretty post. A full documented project: (1) the brief and constraints, (2) the concept narrative — the "why" of every decision, (3) the sourcing breakdown with real prices and tier reasoning, (4) outcome photos. This is proof, not content. Publish it as a dedicated page or long-form post. This is what future clients will evaluate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M07 Comms</span>
+    <span class="mod-tag active">M01 applied</span>
+    <span class="mod-tag active">M02 applied</span>
+    <span class="mod-tag active">M05 applied</span>
+    <span class="mod-tag active">M06 applied</span>
+    <span class="mod-tag">M03</span><span class="mod-tag">M04</span><span class="mod-tag">M08</span><span class="mod-tag">M09</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+<!-- MONTH 8 -->
+<div class="month-card" style="border-left-color: var(--p3-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p3-tx);">08</div>
+    <div class="month-title">Business Architecture</div>
+  </div>
+  <div class="month-intent">Building the container for the practice. <strong>First paid client is the target by end of this month.</strong> No salary backstop means the revenue clock runs faster for this persona.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Blair Enns — <em>The Win Without Pitching Manifesto</em> (short, essential, free online summaries or buy it)</li>
+          <li>Research: legal entity options in your jurisdiction (1 hour — understand your options, not legal advice)</li>
+          <li>Read 3 design studio websites — how do they describe their services, process, and pricing?</li>
+          <li>What does a design contract need to cover? Scope, deliverables, payment schedule, change orders, IP, photography rights</li>
+          <li><strong>Capital management principle:</strong> the design service model requires zero inventory, zero import capital, zero minimum orders. Invoice in milestones — 50% upfront, 50% on delivery. Never start work without a signed contract and a deposit. This is the structural fix to the most common failure pattern in product-based businesses. Design it in from day one.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Write your studio brief — 1 page: what is this studio, who is it for, what does it cost, what does it not do</li>
+          <li>Draft your first contract template (use Freelancers Union free template and customize)</li>
+          <li>Set up accounting — Wave (free) or equivalent</li>
+          <li>Choose your track (Local or Remote/Global) and commit. The business model follows from this decision.</li>
+          <li>Register the legal entity if the decision is made</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>Contract: scope of work, change order, kill fee, net 30, intellectual property, deliverable, revision round, retainer, milestone payment</li>
+          <li>Pricing: value-based pricing, hourly rate trap, project fee, package pricing, cost-plus, fixed fee</li>
+          <li>Business: gross margin, cost of goods, operating expense, break-even, client acquisition cost</li>
+          <li>Target: 35 new cards</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p3-bg); border-left: 3px solid var(--p3-bd);">
+      <div class="section-label" style="color: var(--p3-tx);">Deliver — Revenue Target</div>
+      <div class="section-body">
+        <ul>
+          <li>Your studio brief — published as the "About" foundation of your future website. Defines who you are for, what you don't do, and why your method is different.</li>
+          <li><strong>First paid client.</strong> By end of Month 8 you have one published case study, a defined process, a contract template, and a clear price. That is enough to charge. Send 5 direct messages to people in your network who have recently moved, renovated, or mentioned their home. Offer a discounted first project at the new rate — not free. Paid changes the dynamic.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M08 Business</span>
+    <span class="mod-tag active">M05 pricing applied</span>
+    <span class="mod-tag active">M09 brand begins</span>
+    <span class="mod-tag">M01</span><span class="mod-tag">M02</span><span class="mod-tag">M03</span><span class="mod-tag">M04</span><span class="mod-tag">M06</span><span class="mod-tag">M07</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+<!-- MONTH 9 -->
+<div class="month-card" style="border-left-color: var(--p3-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p3-tx);">09</div>
+    <div class="month-title">Portfolio + Content Engine + Second Project</div>
+  </div>
+  <div class="month-intent">The proof system goes live. Website, case studies, content schedule — and a second real project underway.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>Module 09. Study 10 design studio websites critically — what makes a case study compelling? Analyze the information architecture, not just the visual design.</li>
+          <li>Basic SEO for service businesses: Moz Beginner's Guide (free, 1–2 hrs)</li>
+          <li>Content formats that demonstrate design intelligence vs just aesthetic taste</li>
+          <li>Squarespace or Framer — watch build tutorials (3 hrs)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Build the website: Case study from Month 7, studio brief, services + pricing page, contact form. Clean. Fast. Mobile-first.</li>
+          <li>Create 10 structured content pieces from work done in Months 1–8: spatial analyses, material guides, the sofa evaluation post, the sourcing guide, the history post, the palette post</li>
+          <li>BEGIN second real project — reduced paid or first paid rate. Run the full intake.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p3-tx);">Memorize (Anki)</div>
+      <div class="section-body">
+        <ul>
+          <li>Content format vocabulary: case study structure, sourcing post structure, educational post structure, before/after post anatomy</li>
+          <li>Basic SEO: meta title, meta description, alt text, backlink, domain authority, keyword intent</li>
+          <li>Target: 20 new cards. You are now mostly reviewing. This is correct.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deliver-box" style="background: var(--p3-bg); border-left: 3px solid var(--p3-bd);">
+      <div class="section-label" style="color: var(--p3-tx);">Deliver — The Website</div>
+      <div class="section-body">
+        <ul>
+          <li>Live website with at least one published case study, a services and pricing page, and a studio brief. This is the deliverable. Not a draft, not a mockup — live, indexed, linkable.</li>
+          <li>10 posts published across your social platform(s). The content engine is running.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M09 Portfolio</span>
+    <span class="mod-tag active">M07 applied</span>
+    <span class="mod-tag active">M08 applied</span>
+    <span class="mod-tag active">M01–M06 in project</span>
+    <span class="mod-tag">M03</span><span class="mod-tag">M04</span><span class="mod-tag">M10</span>
+  </div>
+</div>
+
+
+<!-- PHASE 4 -->
+<div class="phase-banner" style="background: var(--p4-bg); border-left: 4px solid var(--p4-bd);">
+  <div class="label" style="color: var(--p4-tx);">Phase 4 · Months 10–12</div>
+  <h2 style="color: var(--p4-tx);">Launch — The Studio Becomes Real</h2>
+  <div class="desc" style="color: var(--p4-tx);">Integration · Systems · First paid client · Public launch. Everything learned is applied simultaneously. The theory is now background. The practice is the foreground.</div>
+</div>
+
+<!-- MONTH 10 -->
+<div class="month-card" style="border-left-color: var(--p4-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p4-tx);">10</div>
+    <div class="month-title">Third Project + System Refinement</div>
+  </div>
+  <div class="month-intent">All modules applied simultaneously in real conditions. The integration that makes expertise.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p4-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>No new modules. Revisit weak areas only — use Anki performance data (red cards) to identify where gaps remain. Review those specific modules.</li>
+          <li>One new read: <em>The Business of Design</em> by Keith Granet — practical, direct, industry-specific</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p4-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Run third real project from intake to delivery — this should now feel structured, not improvised</li>
+          <li>Document the process refinements you've made since Month 6. Where did the intake fail? Where did sourcing surprise you? What would you do differently in Month 1?</li>
+          <li>Build a referral request template for past clients — after Month 10 delivery, ask for one</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section full">
+      <div class="section-label" style="color: var(--p4-tx);">Memorize + Deliver</div>
+      <div class="section-body">
+        <ul>
+          <li>Anki: review only. No new decks. Run 30-min sessions targeting your lowest-retention cards. This is consolidation, not expansion.</li>
+          <li>Deliver: third case study published. You now have 3 public case studies from 3 different clients. This is a portfolio.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">ALL — full integration</span>
+  </div>
+</div>
+
+<!-- MONTH 11 -->
+<div class="month-card" style="border-left-color: var(--p4-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p4-tx);">11</div>
+    <div class="month-title">Pre-Launch Systems</div>
+  </div>
+  <div class="month-intent">Making sure every system is ready before announcing. Quiet preparation, then a loud launch.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p4-tx);">Study</div>
+      <div class="section-body">
+        <ul>
+          <li>April Dunford — <em>Obviously Awesome</em> (positioning, short, essential)</li>
+          <li>Analyze 3 competitors in your chosen track — how do they position, price, and present? Where is the gap you occupy?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p4-tx);">Do — The Systems Audit</div>
+      <div class="section-body">
+        <ul>
+          <li>Audit every system: intake form, contract template, invoice template, project management workflow, sourcing document template, presentation template</li>
+          <li>Plan 30 days of launch content — one post or piece per day for Month 12. Most should be drafted now.</li>
+          <li>Request testimonials from past volunteer clients</li>
+          <li>Polish the website to professional standard. Test on mobile. Test the contact form.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section full">
+      <div class="section-label" style="color: var(--p4-tx);">Memorize + Deliver</div>
+      <div class="section-body">
+        <ul>
+          <li>None for Anki — this month is execution, not absorption</li>
+          <li>Deliver: 30 pieces of planned content, most drafted. A studio that could receive a paying client today. The launch announcement written but not yet published. The studio is ready even before it announces it is ready.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">M08 Business</span>
+    <span class="mod-tag active">M09 Portfolio</span>
+    <span class="mod-tag active">M07 Content</span>
+  </div>
+</div>
+
+<!-- MONTH 12 -->
+<div class="month-card" style="border-left-color: var(--p4-bd);">
+  <div class="month-head">
+    <div class="month-num" style="color: var(--p4-tx);">12</div>
+    <div class="month-title">Studio Launch</div>
+  </div>
+  <div class="month-intent">The launch is not an event — it is a declaration of a practice that already exists.</div>
+  <div class="month-grid">
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p4-tx);">Study</div>
+      <div class="section-body">
+        None. You are now a designer. The inputs have done their work. The output is the practice.
+      </div>
+    </div>
+    <div class="month-section">
+      <div class="section-label" style="color: var(--p4-tx);">Do</div>
+      <div class="section-body">
+        <ul>
+          <li>Public launch announcement — across all platforms, with a link to the website and the portfolio</li>
+          <li>Daily content from prepared batch, plus live response to engagement</li>
+          <li>Accept first full-rate paying client. Or deepen conversation with an existing prospect.</li>
+          <li>Begin fourth project</li>
+          <li>Set 6-month and 12-month forward business targets</li>
+        </ul>
+      </div>
+    </div>
+    <div class="month-section full" style="background: var(--p4-bg); border: 1px solid var(--p4-bd);">
+      <div class="section-label" style="color: var(--p4-tx);">Memorize — The Only Things That Matter Now</div>
+      <div class="section-body" style="font-size: 14px;">
+        <ul>
+          <li>Your prices, said aloud without hesitation</li>
+          <li>Your process, described in 3 sentences</li>
+          <li>Your differentiators — what you do that others in your market don't</li>
+          <li>The name of every past client and what made their project distinctive</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mod-tags">
+    <span class="mono" style="font-size: 10px; color: var(--muted);">Modules:</span>
+    <span class="mod-tag active">ALL — this is what they were building</span>
+  </div>
+</div>
+
+
+<!-- CROSS-SUBJECT MATRIX -->
+<div class="section">
+  <div class="eyebrow">Part IV — The Interleaving Matrix</div>
+  <h2>How subjects cross-pollinate<br>across the year</h2>
+  <p style="color: var(--muted); font-size: 14px; font-family: 'IBM Plex Mono', monospace; margin-bottom: 16px;">● primary activation &nbsp;&nbsp; · secondary/applied</p>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th class="row-h">Month</th>
+          <th>M01<br>Space</th><th>M02<br>Colour</th><th>M03<br>History</th><th>M04<br>Tech</th><th>M05<br>FF&E</th><th>M06<br>Human</th><th>M07<br>Comms</th><th>M08<br>Biz</th><th>M09<br>Portfolio</th><th>M10<br>Thesis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="row-label" style="color: var(--p1-tx);">01 — Space</td><td><span class="dot dot-p" style="background:var(--p1-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p1-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p1-bd)"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p1-tx);">02 — Colour</td><td><span class="dot dot-s" style="background:var(--p1-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p1-bd)"></span></td><td></td><td></td><td></td><td></td><td><span class="dot dot-s" style="background:var(--p1-bd)"></span></td><td></td><td></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p1-tx);">03 — History</td><td></td><td><span class="dot dot-s" style="background:var(--p1-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p1-bd)"></span></td><td></td><td></td><td></td><td><span class="dot dot-s" style="background:var(--p1-bd)"></span></td><td></td><td></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p2-tx);">04 — Construction</td><td></td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td></td><td><span class="dot dot-p" style="background:var(--p2-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td></td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td></td><td></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p2-tx);">05 — FF&E</td><td></td><td></td><td></td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p2-bd)"></span></td><td></td><td><span class="dot dot-p" style="background:var(--p2-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p2-tx);">06 — Human + Project 1</td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td></td><td></td><td></td><td></td><td><span class="dot dot-p" style="background:var(--p2-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p2-bd)"></span></td><td></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p3-tx);">07 — Comms + P1 Delivers</td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td></td><td></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p3-bd)"></span></td><td></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p3-tx);">08 — Business</td><td></td><td></td><td></td><td></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p3-tx);">09 — Portfolio + P2</td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-s" style="background:var(--p3-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p3-bd)"></span></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p4-tx);">10 — P3 + Integration</td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td></tr>
+        <tr><td class="row-label" style="color: var(--p4-tx);">11 — Pre-Launch</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td></td></tr>
+        <tr><td class="row-label" style="color: var(--p4-tx);">12 — Launch</td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td><td><span class="dot dot-p" style="background:var(--p4-bd)"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- TECH STACK -->
+<div class="section">
+  <div class="eyebrow">Part V — The Technology Stack</div>
+  <h2>Free and near-free tools that<br>replace €40,000 of software</h2>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-cat">Spatial Capture</div>
+      <div class="tech-item"><strong>Polycam (free)</strong><span>iPhone/iPad LiDAR → millimetre-accurate room scan. Replaces site measurement for most projects.</span></div>
+      <div class="tech-item"><strong>Planner 5D (free)</strong><span>2D/3D room layout. Good enough for spatial planning with real client.</span></div>
+      <div class="tech-item"><strong>SketchUp Free</strong><span>More capable 3D for when Planner 5D is insufficient. Web-based.</span></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-cat">AI Design & Rendering</div>
+      <div class="tech-item"><strong>Midjourney (~€10/mo)</strong><span>Best for interior renders. Learn the prompt vocabulary (Month 7). Your primary render tool.</span></div>
+      <div class="tech-item"><strong>Canva AI (€15/mo)</strong><span>Room visualization for simpler cases. Also your primary communication design tool.</span></div>
+      <div class="tech-item"><strong>Claude / ChatGPT</strong><span>Concept narrative drafting, brief writing, sourcing research, client communication drafts.</span></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-cat">Design Communication</div>
+      <div class="tech-item"><strong>Figma (free tier)</strong><span>Presentation templates, mood boards, spatial diagrams. Build your project template in Month 7 and reuse forever.</span></div>
+      <div class="tech-item"><strong>Canva Pro</strong><span>Social content, sourcing documents, mood boards for clients. Faster than Figma for most deliverables.</span></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-cat">Knowledge & Memory</div>
+      <div class="tech-item"><strong>Anki (free)</strong><span>Spaced repetition. 15 minutes every morning. ~400 cards over the year. The technical vocabulary foundation of the practice.</span></div>
+      <div class="tech-item"><strong>Obsidian (free)</strong><span>Personal knowledge base. One note per concept, linked. Your second brain for design knowledge.</span></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-cat">Business & Studio Ops</div>
+      <div class="tech-item"><strong>Wave (free)</strong><span>Invoicing and accounting. Good enough for solo studio.</span></div>
+      <div class="tech-item"><strong>Notion (free)</strong><span>Project management. One database per project. Track brief → concept → sourcing → delivery → case study.</span></div>
+      <div class="tech-item"><strong>Squarespace / Framer</strong><span>Studio website. Framer is better for a design-forward studio. Both ~€15/mo.</span></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-cat">Research & Sourcing</div>
+      <div class="tech-item"><strong>Pinterest (free)</strong><span>Taste library, client briefing tool, mood board sourcing. Build organized boards by style, material, space type.</span></div>
+      <div class="tech-item"><strong>1stDibs / Chairish</strong><span>Reference for quality and price calibration. Not for purchasing — for training the eye on what excellent looks like.</span></div>
+      <div class="tech-item"><strong>Brand websites direct</strong><span>HAY, Muuto, Ferm Living, Zara Home, H&M Home, IKEA — bookmark, study, learn the product range.</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- MEMORY SYSTEM -->
+<div class="section">
+  <div class="eyebrow">Part VI — The Jargon Mastery System</div>
+  <h2>How to own the vocabulary<br>of a profession in 12 months</h2>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0;">
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
+      <div class="label">The Anki Architecture</div>
+      <h3>8 decks, ~400 cards total</h3>
+      <ul style="font-size: 13px; color: var(--muted); line-height: 1.8; list-style: none; margin-top: 10px;">
+        <li>→ Deck 1: Spatial Grammar (~40 cards)</li>
+        <li>→ Deck 2: Colour Theory (~50 cards)</li>
+        <li>→ Deck 3: Material Science (~50 cards)</li>
+        <li>→ Deck 4: Construction Vocabulary (~65 cards)</li>
+        <li>→ Deck 5: FF&E & Supply Chain (~55 cards)</li>
+        <li>→ Deck 6: Client Psychology (~30 cards)</li>
+        <li>→ Deck 7: Business & Legal (~40 cards)</li>
+        <li>→ Deck 8: Communication & Software (~25 cards)</li>
+      </ul>
+    </div>
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
+      <div class="label">The Three Rules of Anki</div>
+      <h3>How to make it stick</h3>
+      <ul style="font-size: 13px; color: var(--muted); line-height: 1.8; list-style: none; margin-top: 10px;">
+        <li>→ 15 minutes every morning before anything else. Not when convenient — habitual.</li>
+        <li>→ Every red card (fail) gets a new example sentence added on the back. Abstract → concrete.</li>
+        <li>→ Any term must appear in a public deliverable within 2 weeks of first learning it. If you can't use it in a sentence that a real person will read, you don't own it yet.</li>
+        <li>→ Never add more than 20 cards per day. Spacing is the learning — cramming undoes it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background: var(--ink); color: var(--bg); border-radius: 8px; padding: 24px 28px; margin-top: 16px;">
+    <div class="label" style="color: #9a9888;">The Feynman Filter</div>
+    <p style="font-size: 15px; font-style: italic; line-height: 1.7;">
+      Before marking any card as "known": can you explain this concept to someone who has never heard of it, using an analogy from everyday life? If you can only recall the definition, you know the word. You do not yet know the concept. The public content posts are your Feynman exams — explaining "what is simultaneous contrast?" or "what is a sinuous spring?" in a post forces the clarity that reading never creates.
+    </p>
+  </div>
+</div>
+
+
+<!-- STUDIO LAUNCH TARGETS -->
+<div class="section">
+  <div class="eyebrow">Part VII — Month 12 Targets</div>
+  <h2>What the studio looks like<br>when the year is done</h2>
+
+  <div class="targets">
+    <div class="target-card">
+      <h3 style="color: var(--p2-tx);">Evidence & Portfolio</h3>
+      <ul>
+        <li>3 completed projects — real clients, real spaces, remote delivery</li>
+        <li>3 published case studies with real briefs, decisions, sourcing breakdowns</li>
+        <li>40+ public posts across Months 1–12 built in public from day one</li>
+        <li>At least one post found by a stranger — organic reach, not just network</li>
+        <li>Anki performance: under 15% fail rate on due cards</li>
+      </ul>
+    </div>
+    <div class="target-card">
+      <h3 style="color: var(--p3-tx);">Business Infrastructure</h3>
+      <ul>
+        <li>Legal entity registered (in chosen jurisdiction)</li>
+        <li>Contract template tested on a real project — deposit collected upfront</li>
+        <li>Services and pricing published and held without apologising</li>
+        <li>Invoicing and accounting system operational</li>
+        <li>Zero capital at risk in the business model — service delivered before supplier paid</li>
+        <li>Second paid client acquired or in active conversation</li>
+      </ul>
+    </div>
+    <div class="target-card">
+      <h3 style="color: var(--p1-tx);">Technical Knowledge</h3>
+      <ul>
+        <li>Can evaluate furniture construction quality on a store visit or from a product page</li>
+        <li>Can build a 4-tier sourcing document for any target country in 2–3 hours</li>
+        <li>Knows 20 brands by tier — places any name on the quality/price spectrum</li>
+        <li>Can run a client intake interview and extract a brief without projecting</li>
+        <li>Can explain any spatial or material decision with reference to human perception</li>
+      </ul>
+    </div>
+    <div class="target-card">
+      <h3 style="color: var(--p4-tx);">Identity & Positioning</h3>
+      <ul>
+        <li>Describes the studio in 3 sentences without hesitation</li>
+        <li>States prices without apologising or qualifying</li>
+        <li>Has a clear niche hypothesis — family homes, expat spaces, or nomadic-context design</li>
+        <li>Has at least one past client who has referred someone actively</li>
+        <li>The previous business failure is now an explicit part of the brand story — not hidden, but reframed as the source of the structural advantage that makes this studio different</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  12-Month Studio Launch Program · The Creative Nomad Entrepreneur Persona · Interior Design · 2026–2027 · Track B (Remote/Global) Default · Built on the Interior Design 101 Canon
+</footer>
+
+</body>
+</html>

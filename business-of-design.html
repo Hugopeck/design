@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business of Design — First Principles</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+  :root {
+    --ink: #0f0e0c;
+    --bg: #f2ece0;
+    --warm-mid: #b8a98a;
+    --accent: #1a3a5c;
+    --accent2: #7a4f1a;
+    --muted: #6b6257;
+    --lindy: #1e4d38;
+    --disrupted: #8b2020;
+    --evolving: #7a4f1a;
+    --unlock: #1a3a5c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--ink); }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px 120px;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--warm-mid);
+    padding-bottom: 48px;
+    margin-bottom: 56px;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  h1 em { font-style: italic; color: var(--accent); }
+  h1 span { color: var(--disrupted); font-style: italic; }
+
+  .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+    max-width: 540px;
+  }
+
+  /* THESIS BLOCK */
+  .thesis {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 40px 44px;
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .thesis-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-bottom: 16px;
+  }
+
+  .thesis p {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  .thesis p strong {
+    font-weight: 600;
+    font-style: normal;
+    color: #d4b896;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 32px;
+    letter-spacing: -0.015em;
+  }
+
+  /* CONSTRAINT CARDS */
+  .constraints {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--warm-mid);
+    margin-bottom: 72px;
+    border: 1px solid var(--warm-mid);
+  }
+
+  .constraint-card {
+    background: var(--bg);
+    padding: 28px 24px;
+  }
+
+  .constraint-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--warm-mid);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .constraint-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .constraint-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ANALYSIS SECTIONS */
+  section {
+    margin-bottom: 72px;
+  }
+
+  .analysis-block {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding: 24px 0;
+  }
+
+  .analysis-block:last-child {
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .block-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .tag-constraint { background: rgba(139,32,32,0.1); color: var(--disrupted); border: 1px solid rgba(139,32,32,0.2); }
+  .tag-lindy { background: rgba(30,77,56,0.1); color: var(--lindy); border: 1px solid rgba(30,77,56,0.2); }
+  .tag-unlock { background: rgba(26,58,92,0.1); color: var(--unlock); border: 1px solid rgba(26,58,92,0.2); }
+  .tag-psych { background: rgba(122,79,26,0.1); color: var(--evolving); border: 1px solid rgba(122,79,26,0.2); }
+  .tag-thesis { background: var(--ink); color: #d4b896; border: none; }
+
+  .block-title {
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .block-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* MARKET MAP */
+  .market-map {
+    margin: 48px 0;
+    border: 1px solid var(--warm-mid);
+    overflow: hidden;
+  }
+
+  .market-map-header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 14px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .market-tiers {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 1fr;
+  }
+
+  .tier-label {
+    background: rgba(0,0,0,0.04);
+    border-right: 1px solid var(--warm-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 8px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--warm-mid);
+  }
+
+  .tier-col-header {
+    background: rgba(0,0,0,0.03);
+    border-right: 1px solid rgba(0,0,0,0.08);
+    border-bottom: 1px solid var(--warm-mid);
+    padding: 12px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .tier-cell {
+    padding: 18px 16px;
+    border-right: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    vertical-align: top;
+  }
+
+  .tier-cell.highlight {
+    background: rgba(26,58,92,0.06);
+    color: var(--unlock);
+    font-weight: 400;
+  }
+
+  .tier-cell.now { color: var(--ink); }
+
+  /* UNLOCK SCENARIOS */
+  .unlock-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 32px 0;
+  }
+
+  .unlock-card {
+    border: 1px solid rgba(26,58,92,0.25);
+    padding: 24px;
+    background: rgba(26,58,92,0.03);
+  }
+
+  .unlock-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--unlock);
+    margin-bottom: 10px;
+  }
+
+  .unlock-title {
+    font-size: 19px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+
+  .unlock-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .unlock-risk {
+    margin-top: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--disrupted);
+    letter-spacing: 0.05em;
+  }
+
+  /* PSYCHOLOGY MATRIX */
+  .psych-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--warm-mid);
+    border: 1px solid var(--warm-mid);
+    margin: 32px 0;
+  }
+
+  .psych-cell {
+    background: var(--bg);
+    padding: 28px 24px;
+  }
+
+  .psych-axis {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .psych-axis.defend { color: var(--disrupted); }
+  .psych-axis.pursue { color: var(--unlock); }
+  .psych-axis.intrinsic { color: var(--lindy); }
+  .psych-axis.access { color: var(--evolving); }
+
+  .psych-title {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .psych-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* FORCE FIELD */
+  .force-field {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    margin: 48px 0;
+    border: 1px solid var(--warm-mid);
+  }
+
+  .force-col {
+    padding: 32px 28px;
+  }
+
+  .force-col.for { background: rgba(30,77,56,0.04); }
+  .force-col.against { background: rgba(139,32,32,0.04); }
+
+  .force-divider {
+    background: var(--warm-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--bg);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.2em;
+  }
+
+  .force-header {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .force-header.for { color: var(--lindy); }
+  .force-header.against { color: var(--disrupted); }
+
+  .force-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    padding: 8px 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    color: var(--ink);
+  }
+
+  .force-item:first-of-type { border-top: none; }
+
+  .force-item span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* FINAL THESIS */
+  .final-thesis {
+    margin-top: 80px;
+    padding: 44px;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .final-thesis .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-bottom: 24px;
+  }
+
+  .final-thesis h3 {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .final-thesis .bets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .bet {
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .bet-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d4b896;
+    margin-bottom: 6px;
+  }
+
+  .bet-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(242,236,224,0.75);
+    line-height: 1.6;
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--warm-mid);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--warm-mid);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 680px) {
+    body { padding: 36px 20px 80px; }
+    .constraints { grid-template-columns: 1fr; }
+    .unlock-grid { grid-template-columns: 1fr; }
+    .psych-matrix { grid-template-columns: 1fr; }
+    .force-field { grid-template-columns: 1fr; }
+    .force-divider { display: none; }
+    .market-tiers { grid-template-columns: 1fr; }
+    .tier-label { writing-mode: horizontal-tb; transform: none; }
+    .final-thesis .bets { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Interior Design · Business Layer · 2027 Analysis</div>
+  <h1>The Business<br>of <em>Design</em><br>is <span>Breaking</span></h1>
+  <p class="subtitle">A first-principles analysis of why interior design cannot scale like software — and exactly what has to change for it to try.</p>
+</header>
+
+<div class="thesis">
+  <div class="thesis-label">The central argument</div>
+  <p>Interior design is a <strong>trust-intensive, locally-constrained, ego-mediated luxury service</strong> that has never been forced to confront its cost structure. AI does not just cheapen the work — it <strong>destroys the scarcity model</strong> that justified the price. The question is not whether the economics will collapse at the low end. They will. The question is whether someone builds the infrastructure to capture the demand that unlocks.</p>
+</div>
+
+
+<!-- THE THREE CONSTRAINTS -->
+<div class="section-label">Part I — The Constraint Stack</div>
+<h2>Three walls that have always contained this industry</h2>
+
+<div class="constraints">
+  <div class="constraint-card">
+    <div class="constraint-num">01</div>
+    <div class="constraint-title">The Supply Chain Is Geography</div>
+    <div class="constraint-body">Suppliers are local. A designer in São Paulo cannot specify a sofa for a client in Warsaw and have it delivered in a reasonable timeframe at a reasonable cost. The physical supply chain — lead times, import duties, last-mile logistics — turns every market into an island. The design may be universal. The execution is always local.</div>
+  </div>
+  <div class="constraint-card">
+    <div class="constraint-num">02</div>
+    <div class="constraint-title">The Service Is Physical Presence</div>
+    <div class="constraint-body">Site measurement, material sampling, contractor coordination, installation oversight — these require a body in the space. The designer sells judgment but delivers through physical process. This creates a hard radius of operation. You cannot Zoom your way into a space that has an uneven floor, a surprise structural beam, or a client who needs to touch the fabric before they say yes.</div>
+  </div>
+  <div class="constraint-card">
+    <div class="constraint-num">03</div>
+    <div class="constraint-title">The Market Is Psychologically Gated</div>
+    <div class="constraint-body">Hiring a designer requires admitting you cannot do it yourself. For most people, their home is the most personal expression of identity they have. This creates a thick psychological barrier that price alone does not dissolve. The product is not a sofa — it is the judgment that you lack judgment. That is a hard sell at any price point.</div>
+  </div>
+</div>
+
+
+<!-- CONSTRAINT 1: GEOGRAPHY -->
+<section>
+  <div class="section-label">Constraint 01 — Deep Dive</div>
+  <h2>The supply chain problem is real but asymmetric</h2>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-lindy">Permanent</span>
+      <div class="block-title">Physical installation requires local labour — always</div>
+    </div>
+    <div class="block-body">No amount of AI changes the fact that a tile layer must be in the room. The last-mile physical execution is irreducibly local and always will be. This is not a constraint to solve — it is a structural feature to design around.</div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-constraint">Constraint</span>
+      <div class="block-title">Supplier relationships are the real moat — and the real prison</div>
+    </div>
+    <div class="block-body">The experienced designer's access to trusted suppliers, trade-only pricing, and reliable contractors is simultaneously their competitive advantage and the thing that chains them to a geography. This moat cannot be replicated fast, but it also cannot be moved. A designer who relocates loses years of supply chain equity.</div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-unlock">Unlock</span>
+      <div class="block-title">Global D2C furniture platforms are already partially solving this</div>
+    </div>
+    <div class="block-body">IKEA, Made.com, Article, Zara Home — the commoditised furniture supply chain is already borderless. An AI-native design service that anchors its specifications to globally-shippable products sidesteps the local supplier problem for the 80% of the market that does not need custom fabrication. The design is global; the specification is platform-constrained; the execution is local only for installation.</div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-unlock">Unlock</span>
+      <div class="block-title">The Uber model for on-site physical tasks</div>
+    </div>
+    <div class="block-body">Site measurement, photography, mood board reviews, installation oversight — these are discrete tasks that do not require the lead designer's presence. A marketplace of vetted local contractors and design assistants, dispatched per-project per-city, decouples the design intelligence from the physical presence requirement. The brand stays central; the local labour is fungible.</div>
+  </div>
+</section>
+
+
+<!-- CONSTRAINT 2: PHYSICAL PRESENCE -->
+<section>
+  <div class="section-label">Constraint 02 — Deep Dive</div>
+  <h2>Physical presence is a proxy for trust — not an intrinsic requirement</h2>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-lindy">Permanent</span>
+      <div class="block-title">Some spatial knowledge cannot be digitised</div>
+    </div>
+    <div class="block-body">The smell of damp, the creak of a structural issue, the way afternoon light actually falls versus how a floor plan suggests it should — these are sensory inputs that a site visit captures and a LiDAR scan does not. For high-complexity, high-stakes projects, physical presence is genuinely irreplaceable.</div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-constraint">Constraint</span>
+      <div class="block-title">Physical presence is a scaling ceiling, not a feature</div>
+    </div>
+    <div class="block-body">A designer who must visit every site is capacity-limited to roughly 8–12 active projects. This is why the industry is structurally fragmented into small studios. It cannot grow without either cloning the designer or changing what requires their presence. Every other knowledge profession solved this problem — law, medicine, finance, architecture. Interior design has not yet been forced to.</div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-unlock">Unlock</span>
+      <div class="block-title">LiDAR + photogrammetry collapses 80% of the site visit</div>
+    </div>
+    <div class="block-body">A client with an iPhone 15 Pro can generate a millimetre-accurate spatial model of their home in 20 minutes. This already exists. Combined with AI-assisted space analysis, the designer can now do most of what used to require a site visit from anywhere in the world. The residual value of physical presence shifts from measurement and documentation to relationship and sensory discernment.</div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-unlock">Unlock</span>
+      <div class="block-title">The design review meeting is already comfortably asynchronous</div>
+    </div>
+    <div class="block-body">Clients who adopted remote work have demonstrated tolerance for async collaboration that was unimaginable in 2019. VR walkthroughs, annotated renders, recorded video reviews — the client approval process is already largely decoupled from physical co-presence. The resistance is cultural lag, not genuine need.</div>
+  </div>
+</section>
+
+
+<!-- CONSTRAINT 3: PSYCHOLOGY -->
+<section>
+  <div class="section-label">Constraint 03 — Deep Dive</div>
+  <h2>The psychological gate is the hardest wall and the biggest opportunity</h2>
+
+  <div class="psych-matrix">
+    <div class="psych-cell">
+      <div class="psych-axis defend">Ego Defending</div>
+      <div class="psych-title">The sovereign taste refusal</div>
+      <div class="psych-body">"This is my home, my taste, my identity. Hiring someone implies my eye is inadequate." Strongest in people with strong aesthetic opinions — often the most design-literate non-professionals. The barrier is not price. It is identity threat. A product that positions itself as execution, not taste-setting, can break this frame.</div>
+    </div>
+    <div class="psych-cell">
+      <div class="psych-axis pursue">Ego Pursuing</div>
+      <div class="psych-title">Status signal acquisition</div>
+      <div class="psych-body">"I want a home that signals taste, wealth, and discernment to people who visit." This is the current paying customer. It is real, durable, and not particularly sensitive to price in the high end. But it is a small market, and it is psychologically demanding — the designer becomes a status delivery mechanism, which is exhausting.</div>
+    </div>
+    <div class="psych-cell">
+      <div class="psych-axis intrinsic">Intrinsic Value</div>
+      <div class="psych-title">The rare autonomous aesthetic</div>
+      <div class="psych-body">People who engage designers because they genuinely want to live in a considered space — not for others, not for status, but for themselves. Small segment. High satisfaction. The best clients for practice-building but too thin a market to build a scalable business on alone.</div>
+    </div>
+    <div class="psych-cell">
+      <div class="psych-axis access">New Entrant — Price-Unlocked</div>
+      <div class="psych-title">The latent middle market</div>
+      <div class="psych-body">People who would hire a designer if the price were €200 instead of €20,000. They want the result but the economics were never accessible. This segment does not yet exist as a paying market — it has to be created. The psychological barrier here is different: not ego threat, but unfamiliarity. They have never experienced design as a service.</div>
+    </div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-lindy">Permanent</span>
+      <div class="block-title">The home as identity expression is a universal, durable human drive</div>
+    </div>
+    <div class="block-body">Across every culture and income level, people personalise and signal through their domestic space. This is not going away. The instinct to make one's home beautiful and meaningful is as old as shelter. The question is whether design services can meet people at their actual income level.</div>
+  </div>
+
+  <div class="analysis-block">
+    <div class="block-meta">
+      <span class="tag tag-unlock">Unlock</span>
+      <div class="block-title">Repositioning: from taste authority to taste amplifier</div>
+    </div>
+    <div class="block-body">The framing that kills the ego-defending segment is "I know better than you." The framing that unlocks it is "I will make your taste coherent and realised." AI-native tools can actually deliver this — they respond to client input rather than imposing a designer aesthetic. The psychological product becomes: your vision, executed with professional rigour. This is a fundamentally different value proposition than luxury interior design has ever offered.</div>
+  </div>
+</section>
+
+
+<!-- THE MARKET THAT DOES NOT YET EXIST -->
+<section>
+  <div class="section-label">Part II — The New Market</div>
+  <h2>What gets unlocked when cost collapses</h2>
+
+  <div class="market-map">
+    <div class="market-map-header">The market stack — before and after AI cost collapse</div>
+    <div class="market-tiers">
+      <div class="tier-label">Income tier</div>
+      <div class="tier-col-header">Current cost of professional design</div>
+      <div class="tier-col-header">Current behaviour</div>
+      <div class="tier-col-header">Potential with AI-native service</div>
+
+      <div class="tier-label">Ultra high / UHNW</div>
+      <div class="tier-cell now">€50k–€500k+. Fully custom. Bespoke everything.</div>
+      <div class="tier-cell now">Uses top-tier studios. Relationship-driven. Not price sensitive.</div>
+      <div class="tier-cell">Unchanged. AI used internally by studios. Human relationship is the product.</div>
+
+      <div class="tier-label">High income</div>
+      <div class="tier-cell now">€10k–€80k. Established designers. Trade sourcing.</div>
+      <div class="tier-cell now">Uses experienced local designers. Occasional use.</div>
+      <div class="tier-cell highlight">Partial disruption. AI handles documentation, specification, visualisation. Designer focuses on concept and relationship. Cost down 40–60%.</div>
+
+      <div class="tier-label">Upper middle</div>
+      <div class="tier-cell now">€3k–€15k. Entry-level designers or online services like Havenly.</div>
+      <div class="tier-cell now">DIY with Pinterest + IKEA, or one-room online consult.</div>
+      <div class="tier-cell highlight">High disruption. Full AI-assisted design service for €300–€1,500. This market grows 10x in addressable size.</div>
+
+      <div class="tier-label">Middle market</div>
+      <div class="tier-cell now">Not a real customer today. Cost is prohibitive.</div>
+      <div class="tier-cell now">IKEA. YouTube tutorials. Regrettable purchases.</div>
+      <div class="tier-cell highlight">New market creation. €50–€300 for an AI-generated room plan with shoppable links. Massive addressable market. Never existed before.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BUSINESS MODELS -->
+<section>
+  <div class="section-label">Part III — The Business Models Worth Building</div>
+  <h2>Four viable paths to scale</h2>
+
+  <div class="unlock-grid">
+    <div class="unlock-card">
+      <div class="unlock-name">Model A — AI Studio OS</div>
+      <div class="unlock-title">The 10x designer infrastructure play</div>
+      <div class="unlock-body">Software for existing design studios. AI handles visualisation, FF&E scheduling, specification documents, client communication drafts. The designer goes from 8 active projects to 30. Revenue model: SaaS. Target: professional designers who do not want to compete with AI — they want to wield it. Comparable: how CAD changed architecture, not replaced architects.</div>
+      <div class="unlock-risk">Risk: commoditises studio differentiation. Winner-takes-most dynamics.</div>
+    </div>
+
+    <div class="unlock-card">
+      <div class="unlock-name">Model B — Remote Design Service</div>
+      <div class="unlock-title">The Uber model for design execution</div>
+      <div class="unlock-body">Central AI-driven design intelligence. Local freelance network for site measurement, sampling, and installation oversight. Client does LiDAR scan. AI generates options. Human designer curates and approves. Local contractor handles physical. Comparable: McKinsey with Fiverr's delivery layer. Geography constraint dissolved at the design layer; managed at the execution layer.</div>
+      <div class="unlock-risk">Risk: quality control across freelance network. Trust at scale is hard.</div>
+    </div>
+
+    <div class="unlock-card">
+      <div class="unlock-name">Model C — Shoppable Design</div>
+      <div class="unlock-title">The media-commerce hybrid</div>
+      <div class="unlock-body">Free or near-free AI room design tool. Revenue from affiliate commissions on product purchases. The design is the funnel. Every sofa, lamp, rug in the rendered plan is a shoppable link. Comparable: early Pinterest commerce ambitions, actually delivered. Requires massive product catalogue integration and SKU-level rendering fidelity. The design becomes a buying interface.</div>
+      <div class="unlock-risk">Risk: margin compression, dependency on retail partners, trust deficit if commerce drives recommendations.</div>
+    </div>
+
+    <div class="unlock-card">
+      <div class="unlock-name">Model D — Taste-as-a-Subscription</div>
+      <div class="unlock-title">The ongoing relationship model</div>
+      <div class="unlock-body">Not a one-time project but a design relationship. Monthly subscription gives access to an AI designer that knows your space, your taste profile, your existing inventory. Suggests seasonal updates, flags items when they go on sale, helps you evolve the space over years. Converts design from a project purchase to a lifestyle service. Comparable: what Spotify did to music ownership.</div>
+      <div class="unlock-risk">Risk: churn once the home feels done. Engagement mechanics need solving.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FORCE FIELD: WILL IT ACTUALLY SCALE? -->
+<section>
+  <div class="section-label">Part IV — The Honest Reckoning</div>
+  <h2>Can interior design actually scale?</h2>
+
+  <div class="force-field">
+    <div class="force-col for">
+      <div class="force-header for">Forces for scaling</div>
+      <div class="force-item">AI collapses visualisation cost to near zero<span>Rendering, iteration, spec — all automatable</span></div>
+      <div class="force-item">LiDAR democratises site measurement<span>Client does it themselves with a phone</span></div>
+      <div class="force-item">Global D2C furniture supply chain exists<span>IKEA, Zara Home, Article ship everywhere</span></div>
+      <div class="force-item">Remote-work normalisation<span>Clients are now comfortable with async, digital collaboration</span></div>
+      <div class="force-item">Latent middle-market demand is enormous<span>Hundreds of millions of people who would pay €200 for this</span></div>
+      <div class="force-item">Taste-amplifier framing dissolves ego barrier<span>New psychological positioning is genuinely achievable</span></div>
+    </div>
+    <div class="force-divider">tension</div>
+    <div class="force-col against">
+      <div class="force-header against">Forces against scaling</div>
+      <div class="force-item">Physical execution remains irreducibly local<span>Someone must be in the room for installation</span></div>
+      <div class="force-item">Trust is slow to build at a distance<span>Homes are personal; brand trust must substitute for relationship trust</span></div>
+      <div class="force-item">The ego gate is real and persistent<span>"AI designed my home" is currently not a status signal — it may become one</span></div>
+      <div class="force-item">Supply chain localisation for high-end is immovable<span>Custom fabrication, trade-only materials, artisan sourcing — none of this globalises easily</span></div>
+      <div class="force-item">Regulatory and permitting variation is enormous<span>What you can do to a space varies enormously by jurisdiction</span></div>
+      <div class="force-item">The middle market has never bought this service<span>Demand must be created, not just unlocked — that is expensive</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FINAL THESIS -->
+<div class="final-thesis">
+  <div class="label">The 2027 verdict</div>
+  <h3>Interior design will not scale like a tech company. But it will fracture into two permanently distinct businesses — one that stays craft, and one that becomes infrastructure.</h3>
+
+  <div class="bets">
+    <div class="bet">
+      <div class="bet-label">High confidence bet</div>
+      <div class="bet-text">The bottom 70% of design work by volume — visualisation, specification, mood boards, basic space planning — will be AI-produced within 3 years. Human designers who do not adapt will be priced out of this tier entirely.</div>
+    </div>
+    <div class="bet">
+      <div class="bet-label">High confidence bet</div>
+      <div class="bet-text">A new market segment — middle-income homeowners who never accessed design services — will be created by whoever builds the right product. Estimated addressable market globally is 10–50x the current design industry revenue.</div>
+    </div>
+    <div class="bet">
+      <div class="bet-label">Structural permanence</div>
+      <div class="bet-text">The ultra-high-end studio model survives unchanged. Status consumption at the top requires human provenance, scarcity, and relationship. AI does not touch this segment — it actually enhances its exclusivity by contrast.</div>
+    </div>
+    <div class="bet">
+      <div class="bet-label">The open question</div>
+      <div class="bet-text">Whether the psychological barrier — "AI designed my home" — dissolves fast enough for the middle market to adopt before someone captures it with a human-fronted service that is secretly AI-powered underneath. The branding problem may be harder than the technical one.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Business of Design · First Principles Analysis · 2027 Edition · Supply chain constraint × Physical presence constraint × Psychological gate
+</footer>
+
+</body>
+</html>

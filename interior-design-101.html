@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interior Design 101 — 2027 Edition</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+  :root {
+    --ink: #1a1612;
+    --parchment: #f5f0e8;
+    --warm-mid: #c8b89a;
+    --accent: #8b3a2a;
+    --muted: #7a7065;
+    --lindy: #2d4a3e;
+    --disrupted: #7a2d2d;
+    --col: 680px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { background: var(--ink); }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 120px;
+    min-height: 100vh;
+  }
+
+  header {
+    border-bottom: 1px solid var(--warm-mid);
+    padding-bottom: 48px;
+    margin-bottom: 56px;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 28px;
+    margin: 48px 0;
+    padding: 20px 24px;
+    background: rgba(0,0,0,0.03);
+    border-left: 3px solid var(--warm-mid);
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-lindy { background: var(--lindy); }
+  .dot-disrupted { background: var(--disrupted); }
+  .dot-evolving { background: var(--accent); }
+
+  .preamble {
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+    border-left: 2px solid var(--warm-mid);
+    padding-left: 24px;
+    margin-bottom: 60px;
+    line-height: 1.8;
+  }
+
+  section {
+    margin-bottom: 64px;
+  }
+
+  .module-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .module-tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .block {
+    padding: 20px 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .block:last-child {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .block-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .tag-lindy {
+    background: rgba(45,74,62,0.12);
+    color: var(--lindy);
+    border: 1px solid rgba(45,74,62,0.25);
+  }
+
+  .tag-disrupted {
+    background: rgba(122,45,45,0.10);
+    color: var(--disrupted);
+    border: 1px solid rgba(122,45,45,0.25);
+  }
+
+  .tag-evolving {
+    background: rgba(139,58,42,0.10);
+    color: var(--accent);
+    border: 1px solid rgba(139,58,42,0.25);
+  }
+
+  .block-title {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .block-body {
+    font-size: 15.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    padding-left: 0;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+  }
+
+  .disruption-callout {
+    margin-top: 80px;
+    padding: 36px;
+    background: rgba(122,45,45,0.05);
+    border: 1px solid rgba(122,45,45,0.2);
+    border-radius: 2px;
+  }
+
+  .disruption-callout h3 {
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--disrupted);
+    margin-bottom: 20px;
+  }
+
+  .disruption-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 32px;
+  }
+
+  .disruption-list li {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .disruption-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--disrupted);
+  }
+
+  .lindy-summary {
+    margin-top: 80px;
+    padding: 36px;
+    background: rgba(45,74,62,0.05);
+    border: 1px solid rgba(45,74,62,0.2);
+    border-radius: 2px;
+  }
+
+  .lindy-summary h3 {
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lindy);
+    margin-bottom: 20px;
+  }
+
+  .lindy-summary p {
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .ratio-bar {
+    display: flex;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 32px 0 8px;
+  }
+
+  .ratio-lindy { background: var(--lindy); flex: 3; }
+  .ratio-evolving { background: var(--accent); flex: 1; }
+  .ratio-disrupted { background: var(--disrupted); flex: 0.8; }
+
+  .ratio-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* TRACK SPLIT */
+  .track-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--warm-mid);
+    margin: 28px 0 0;
+    border: 1px solid var(--warm-mid);
+  }
+
+  .track {
+    background: var(--parchment);
+    padding: 22px 20px;
+  }
+
+  .track-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .track-label.local { color: var(--lindy); }
+  .track-label.global { color: #1a3a5c; }
+
+  .track ul { list-style: none; padding: 0; }
+
+  .track ul li {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 5px 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    line-height: 1.5;
+  }
+
+  .track ul li:first-child { border-top: none; }
+  .track ul li::before { content: '→ '; color: var(--warm-mid); }
+
+  footer {
+    margin-top: 100px;
+    padding-top: 32px;
+    border-top: 1px solid var(--warm-mid);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--warm-mid);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 40px 24px 80px; }
+    .disruption-list { grid-template-columns: 1fr; }
+    .legend { gap: 16px; }
+    .track-split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Interior Design · Course Outline · 2027 Edition</div>
+  <h1>The Interior<br><em>Design Canon</em></h1>
+  <p class="subtitle">A world-class curriculum synthesised from first principles — 10 modules, two tracks, what survives centuries and what the next five years will dissolve.</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="dot dot-lindy"></div> Lindy — will outlast the curriculum</div>
+  <div class="legend-item"><div class="dot dot-disrupted"></div> Disrupted — bet on transformation by 2029</div>
+  <div class="legend-item"><div class="dot dot-evolving"></div> Evolving — needs deliberate rethinking</div>
+</div>
+
+<p class="preamble">
+  This is not a survey of trends. It is an attempt to distinguish the grammar of space — which ancient civilisations already knew — from the vocabulary, which changes every decade. The former deserves deep reverence. The latter deserves careful scrutiny.
+</p>
+
+<div class="ratio-bar">
+  <div class="ratio-lindy"></div>
+  <div class="ratio-evolving"></div>
+  <div class="ratio-disrupted"></div>
+</div>
+<div class="ratio-label">Curriculum weight distribution → Lindy-first · Evolving · Disrupted-aware</div>
+
+
+<!-- MODULE 1 -->
+<section>
+  <div class="module-number">Module 01 of 10</div>
+  <h2>Space as Human Experience</h2>
+  <div class="module-tagline">The irreducible foundation</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Spatial perception & the body in space</div>
+    </div>
+    <div class="block-body">How humans perceive enclosure, scale, prospect and refuge. Proxemics (Hall). The phenomenology of architecture (Pallasmaa, Zumthor). This is neuroscience before it was neuroscience — and it will not change.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Light as the primary material</div>
+    </div>
+    <div class="block-body">Natural light cycles, psychological responses to luminosity and shadow, the difference between lighting a space and illuminating it. Le Corbusier to Louis Kahn — light has always been the first design decision.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Proportion, scale and the golden ratio</div>
+    </div>
+    <div class="block-body">Vitruvian rules, modular systems, human scale as the anchor. What makes a ceiling feel sheltering vs oppressive. The anthropometric origins of classical proportion.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Designing for adaptive and multi-use space</div>
+    </div>
+    <div class="block-body">The post-pandemic brief: a bedroom that is also a studio, a living room that hosts video calls, a kitchen that is the primary social theatre. The room's function is no longer fixed for the life of the design. Students must learn to design for states and sequences, not static arrangements — this is the real 2027 shift, not programmable walls.</div>
+  </div>
+</section>
+
+
+<!-- MODULE 2 -->
+<section>
+  <div class="module-number">Module 02 of 10</div>
+  <h2>Colour, Texture & Material</h2>
+  <div class="module-tagline">The sensory layer</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Colour theory and psychological effect</div>
+    </div>
+    <div class="block-body">Itten, Albers, Munsell. Hue, value, chroma. Simultaneous contrast, advancing and receding colours. The neurological basis of warm/cool response. This is physics + biology — completely stable.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Material honesty and tactility</div>
+    </div>
+    <div class="block-body">The sensory hierarchy: people touch walls within 30 seconds of entering a space. Stone, wood, plaster, textile — their weight, temperature, and acoustic character. The Bauhaus principle of truth to material.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Sustainable material literacy</div>
+    </div>
+    <div class="block-body">Embodied carbon, material passports, bio-based and mycelium materials, circular specification. The vocabulary shifts fast but the underlying principle — know what your material is made of and where it goes — is permanent.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-disrupted">Disrupted</span>
+      <div class="block-title">Material selection as manual expertise</div>
+    </div>
+    <div class="block-body">AI-assisted material specification — matching aesthetic, budget, sustainability profile and lead time simultaneously — is already disrupting the mid-tier of this skill. The high end (sensory discernment, haptic knowledge) survives.</div>
+  </div>
+</section>
+
+
+<!-- MODULE 3 -->
+<section>
+  <div class="module-number">Module 03 of 10</div>
+  <h2>History of Interior Space</h2>
+  <div class="module-tagline">Pattern recognition across civilisations</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">The recurring grammar across periods</div>
+    </div>
+    <div class="block-body">Not a survey of styles but a pattern-extraction exercise. What recurs: symmetry as status signal, threshold moments (entry rituals), the hearth as social anchor, the overhead datum. These patterns encode deep human psychology.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Vernacular architecture and climate response</div>
+    </div>
+    <div class="block-body">How pre-industrial interiors solved thermal comfort, ventilation, daylight. The courtyard house, the northern European hearth room, Japanese engawa. This is the original passive design playbook and it is having a renaissance.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Modernism's inheritance and its limits</div>
+    </div>
+    <div class="block-body">Bauhaus, International Style, mid-century — the visual language still dominates commercial interiors. Understanding both its contribution and its failure modes (thermal, acoustic, emotional) is now a professional prerequisite.</div>
+  </div>
+</section>
+
+
+<!-- MODULE 4 -->
+<section>
+  <div class="module-number">Module 04 of 10</div>
+  <h2>Technical Foundations</h2>
+  <div class="module-tagline">The load-bearing knowledge</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Construction systems and structural logic</div>
+    </div>
+    <div class="block-body">Load-bearing vs. partition walls. How a floor transfers loads. Where you can and cannot intervene. This is physics — it cannot be disrupted by software.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Acoustic principles</div>
+    </div>
+    <div class="block-body">Absorption, reflection, diffusion. RT60. The psychology of noise. Acoustic design is chronically undervalued in design education and chronically overvalued by occupants in complaints. This will not change.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-disrupted">Disrupted</span>
+      <div class="block-title">Manual drafting and 2D plan-as-deliverable</div>
+    </div>
+    <div class="block-body">Not the spatial thinking behind the plan — that is permanent — but the plan itself as the primary communication artefact. Generative 3D and real-time walkthroughs will displace the flat drawing as the client-facing tool within this curriculum's first cohort's careers.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-disrupted">Disrupted</span>
+      <div class="block-title">FF&E schedules as administrative production</div>
+    </div>
+    <div class="block-body">The mechanical assembly of furniture, fixture and equipment documentation is being automated. But the intelligence behind those schedules — knowing what to spec, why, at what price tier, from which supplier — is not. That judgment is the subject of Module 05.</div>
+  </div>
+</section>
+
+
+<!-- MODULE 5 — FF&E FULL MODULE -->
+<section>
+  <div class="module-number">Module 05 of 10</div>
+  <h2>FF&E: Sourcing, Manufacturing & Supply Chains</h2>
+  <div class="module-tagline">The intelligence behind the specification</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">How furniture is actually made</div>
+    </div>
+    <div class="block-body">Frame construction: solid wood vs. engineered wood vs. steel. Joinery — mortise and tenon, dowel, cam-lock, and why it matters for longevity. Upholstery structure: spring systems, foam densities, fabric grades. Casegoods: veneering, lacquering, edge profiles. A designer who cannot read a construction spec cannot evaluate a supplier claim. This is the anatomy of the object — permanent knowledge.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">The budget mix as a design skill</div>
+    </div>
+    <div class="block-body">Knowing what deserves the money and what does not is not an aesthetic opinion — it is a structural discipline. The anchor piece principle: 1–2 objects per room carry the design story and justify premium spend; everything else is supporting cast. A €1,400 sofa with €90 accessories reads as intentional. A room where every piece is mid-range reads as indecision. Teaching students to allocate budget by design role, not by equal distribution, is one of the highest-value skills in this curriculum.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Reading and interpreting a supply chain</div>
+    </div>
+    <div class="block-body">Lead times, minimum order quantities, import duties, shipping damage rates, country-of-origin labelling. The difference between a brand that designs and a brand that manufactures — and why it matters for quality control and pricing. Understanding that "made in Italy" can mean assembled in Italy from components made elsewhere. Supply chain literacy is not glamorous; it is the difference between a project that delivers and one that doesn't.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Global retail landscape and tier mapping</div>
+    </div>
+    <div class="block-body">The spectrum from factory-direct (vetted platform suppliers) through accessible global retail (IKEA, Zara Home, H&M Home, Article) through design-led global brands (HAY, Muuto, Ferm Living, Menu, Artek) to bespoke fabrication. Each tier has different quality signals, verification methods, and appropriate use cases. Students learn to read a product listing and assess construction quality — not from marketing language but from dimensions, weight, material descriptions, and manufacturer detail.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Local and regional market literacy</div>
+    </div>
+    <div class="block-body">Every market has its own mid-tier retail landscape, its own artisan community, its own import patterns. The local designer must know their market cold. The global designer must build a repeatable research protocol for mapping any new market quickly — local department stores, regional chains, independent makers, trade-only showrooms. This is not knowledge to memorise; it is a method to develop.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-disrupted">Disrupted</span>
+      <div class="block-title">Trade-only pricing as the designer's economic model</div>
+    </div>
+    <div class="block-body">The traditional model where the designer's fee was partially subsidised by trade markup on product is collapsing. Clients increasingly know retail prices; D2C brands have eliminated many trade channels; AI sourcing tools make price comparison trivial. The designer who builds their business model on markup rather than judgment fee is already exposed. Students must understand both models — and which one has a future.</div>
+  </div>
+</section>
+
+
+<!-- MODULE 6 -->
+<section>
+  <div class="module-number">Module 06 of 10</div>
+  <h2>Human-Centred Programming</h2>
+  <div class="module-tagline">Designing for how people actually live</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Behavioural space planning</div>
+    </div>
+    <div class="block-body">Activity mapping before furniture planning. The sequence of occupancy through a day. Where people actually sit versus where they are supposed to sit. Post-occupancy evaluation as a design discipline, not an afterthought.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Biophilic design principles</div>
+    </div>
+    <div class="block-body">The 14 patterns (Kellert). Prospect and refuge, complexity and order, connection to natural systems. Backed by decades of health outcome research. Not a trend — a return to what humans always needed.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Client psychology and the intake process</div>
+    </div>
+    <div class="block-body">Understanding why people hire — and why they hesitate. The ego-defending client (this is my taste, my home, my identity) requires a different conversation than the ego-pursuing client (I want this to signal something to visitors). The intrinsically motivated client is rare; the newly price-unlocked client has never done this before. Each requires a different framing of the designer's role. Interviewing for taste without threatening identity is a learnable skill and one of the highest-leverage things a designer can develop early in their career.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Inclusive and universal design</div>
+    </div>
+    <div class="block-body">Moving beyond ADA compliance to genuine neurological and sensory diversity in space design. Sensory-sensitive design for neurodivergent occupants is becoming a distinct specialism. This is not going away.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">The home as office, clinic, studio</div>
+    </div>
+    <div class="block-body">Post-pandemic spatial briefs have permanently changed. The residential designer must now understand ergonomics, acoustic privacy, video call backdrops, circadian lighting design — all formerly commercial problems.</div>
+  </div>
+</section>
+
+
+<!-- MODULE 7 -->
+<section>
+  <div class="module-number">Module 07 of 10</div>
+  <h2>Design Communication</h2>
+  <div class="module-tagline">Making the invisible visible</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Conceptual narrative and design intent</div>
+    </div>
+    <div class="block-body">The ability to articulate why — to trace every decision back to a human need or conceptual anchor. Clients buy stories before they buy furniture. This skill compounds with experience and cannot be automated.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Freehand spatial sketching</div>
+    </div>
+    <div class="block-body">Not for client presentation — for thinking. The hand-eye-brain loop of quick sectional sketches accelerates spatial problem-solving in a way no tool replicates. One week of dedicated practice, not a full unit — the cognitive benefit is real but the return diminishes fast in a remote digital workflow.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-disrupted">Disrupted</span>
+      <div class="block-title">Photorealistic rendering as a specialist skill</div>
+    </div>
+    <div class="block-body">Text-to-3D and AI rendering have collapsed the cost of photorealistic visualisation by two orders of magnitude. Knowing how to use these tools is now table stakes; the ability to produce them from scratch is no longer a differentiator.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Immersive and XR client presentation</div>
+    </div>
+    <div class="block-body">VR walkthroughs, AR overlays in-situ. Not a toy for the high end — increasingly the standard for approvals on commercial projects. The designer who cannot present in spatial media is the 2027 equivalent of the 2005 designer without CAD.</div>
+  </div>
+</section>
+
+
+<!-- MODULE 8 — Business, two explicit tracks -->
+<section>
+  <div class="module-number">Module 08 of 10</div>
+  <h2>Business of Design</h2>
+  <div class="module-tagline">Two legitimate models — choose deliberately</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Project management and client trust</div>
+    </div>
+    <div class="block-body">Scope definition, change orders, managing expectations across a project lifecycle. The designer who cannot hold a project together cannot sell the next one. Business fundamentals do not expire — in either track.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Pricing your judgment, not your time</div>
+    </div>
+    <div class="block-body">The hourly rate model is a trap — it penalises speed and experience simultaneously. The designer who can price by value delivered (the outcome of a well-executed room, the risk eliminated, the decisions made) rather than hours logged is building a scalable practice. This principle holds in both tracks; the mechanisms differ.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">AI-augmented design workflow</div>
+    </div>
+    <div class="block-body">Prompt-to-concept, parametric space generation, AI-assisted specification, automated client intake. Not replacing the designer — radically changing the proportion of time spent at each stage. Students who do not learn this workflow will not be competitive in either track.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">The two practice models — an explicit fork</div>
+    </div>
+    <div class="block-body">There is no single business model for interior design in 2027. There are two, and they require different skills, different economic structures, and different career trajectories. Students must understand both before choosing.</div>
+    <div class="track-split">
+      <div class="track">
+        <div class="track-label local">Track A — Local Studio</div>
+        <ul>
+          <li>Geography as a moat — deep local supplier relationships</li>
+          <li>Trade pricing and markup as partial revenue model</li>
+          <li>Physical site visits as service differentiator</li>
+          <li>Contractor network as execution infrastructure</li>
+          <li>Capacity ceiling: 8–15 active projects maximum</li>
+          <li>Revenue: fee + trade margin + referral</li>
+          <li>Growth path: hire, partner, or niche specialise</li>
+        </ul>
+      </div>
+      <div class="track">
+        <div class="track-label global">Track B — Remote / Global Studio</div>
+        <ul>
+          <li>Geography-agnostic — serves any market, any country</li>
+          <li>Fee-only model — no markup; client buys direct</li>
+          <li>LiDAR + structured photo protocol replaces site visit</li>
+          <li>Global + regional + local sourcing stack per project</li>
+          <li>Capacity: 20–40 active projects with AI support</li>
+          <li>Revenue: project fee + curation fee + affiliate + subscription</li>
+          <li>Growth path: brand, content, AI leverage, companion tier</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MODULE 9 — Portfolio, Content & Practice Building -->
+<section>
+  <div class="module-number">Module 09 of 10</div>
+  <h2>Portfolio, Content & Practice Building</h2>
+  <div class="module-tagline">Building in public as a professional discipline</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">The portfolio as proof of judgment, not beauty</div>
+    </div>
+    <div class="block-body">A portfolio that shows only final results is a gallery. A portfolio that shows the brief, the constraints, the decisions made and why, the budget split, and the outcome — that is evidence of a designer. The former can be faked with AI renders. The latter cannot. Students learn to document process with the same rigour they apply to design decisions.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Building in public — content as portfolio acceleration</div>
+    </div>
+    <div class="block-body">The traditional model: accumulate private project experience for five years, then show a portfolio. The new model: document every project in public from day one — process posts, sourcing rationale, before/after with budget breakdown, honest reflections on what didn't work. The portfolio and the audience build simultaneously. For an emerging designer without a gallery of completed projects, public documentation is not a marketing tactic — it is the portfolio itself.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Content formats that demonstrate design intelligence</div>
+    </div>
+    <div class="block-body">Not all content is equal as proof. "Pretty room" imagery demonstrates taste but not skill. The formats that demonstrate judgment: sourcing breakdowns with reasoning, budget allocation explanations, before/after with annotated spatial decisions, "why I chose this over these alternatives." Students learn to produce 3–4 structured content pieces per project, turning each commission into compounding public evidence of capability.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Track-specific practice building</div>
+    </div>
+    <div class="track-split">
+      <div class="track">
+        <div class="track-label local">Track A — Local Studio</div>
+        <ul>
+          <li>Referral network cultivation from first project</li>
+          <li>Supplier showroom relationships as brand equity</li>
+          <li>Local press, staging, show home collaboration</li>
+          <li>Instagram / Pinterest as local discovery channel</li>
+          <li>Portfolio: physical look-book + project case studies</li>
+          <li>Growth signal: repeat clients and warm referrals</li>
+        </ul>
+      </div>
+      <div class="track">
+        <div class="track-label global">Track B — Remote / Global Studio</div>
+        <ul>
+          <li>First 3 projects at reduced scope — build public proof</li>
+          <li>Document every project publicly from day one</li>
+          <li>Sourcing posts and budget breakdowns as signature content</li>
+          <li>Global audience as distribution — geography is irrelevant</li>
+          <li>Portfolio: live linked case studies with real numbers</li>
+          <li>Growth signal: inbound inquiries from content discovery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MODULE 10 — Studio Thesis -->
+<section>
+  <div class="module-number">Module 10 of 10</div>
+  <h2>Studio Thesis</h2>
+  <div class="module-tagline">Integration through making — and through showing</div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Full-scope project from brief to specification</div>
+    </div>
+    <div class="block-body">One project, end to end. Client interview (live), spatial analysis, concept development (3 directions → 1 selected and developed), technical documentation, full FF&E sourcing document with tier rationale and budget split, cost estimate, final presentation. The only way to develop design judgment is to make consequential decisions under real constraints.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-lindy">Lindy</span>
+      <div class="block-title">Post-occupancy critique</div>
+    </div>
+    <div class="block-body">Students visit and critically evaluate a completed project — not for aesthetics but for whether it works for the people inside it. Does the space plan hold against actual living patterns? Did the material choices age as expected? Closing the loop between intention and outcome is a professional discipline almost entirely absent from design education — and one of the most important things a designer can develop.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">The public project document</div>
+    </div>
+    <div class="block-body">The thesis project is documented publicly as well as submitted academically. Students produce: a structured case study (brief → constraints → decisions → outcome), a sourcing breakdown with budget rationale, and a short-form process piece for social distribution. The thesis is not just a capstone — it is the first piece of a professional portfolio built in the open. Both tracks complete this; format and platform differ.</div>
+  </div>
+
+  <div class="block">
+    <div class="block-header">
+      <span class="tag tag-evolving">Evolving</span>
+      <div class="block-title">Track thesis brief</div>
+    </div>
+    <div class="track-split">
+      <div class="track">
+        <div class="track-label local">Track A — Local Studio Thesis</div>
+        <ul>
+          <li>Real client in the designer's city — physical site visit required</li>
+          <li>At least one locally-sourced artisan or maker included</li>
+          <li>Contractor brief prepared and reviewed by a working contractor</li>
+          <li>Budget includes trade pricing research where applicable</li>
+          <li>Final presentation: in-person, physical look-book + digital</li>
+          <li>Post-occupancy: revisit at 90 days and document</li>
+        </ul>
+      </div>
+      <div class="track">
+        <div class="track-label global">Track B — Remote Studio Thesis</div>
+        <ul>
+          <li>Client in a different city or country — no site visit permitted</li>
+          <li>Spatial capture via LiDAR or structured photo protocol only</li>
+          <li>Sourcing across at least 3 tiers and 2 geographies</li>
+          <li>Deliverable: fully linked sourcing document, shoppable</li>
+          <li>Final presentation: async video walkthrough + live call</li>
+          <li>Public case study published before grade is submitted</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Disruption summary -->
+<div class="disruption-callout">
+  <h3>What will be disrupted with high confidence by 2029</h3>
+  <ul class="disruption-list">
+    <li>Photorealistic rendering as a billable service</li>
+    <li>Manual FF&E schedule production</li>
+    <li>2D plan as primary client deliverable</li>
+    <li>Material research as a time-intensive task</li>
+    <li>Trade markup as a reliable revenue stream</li>
+    <li>Code compliance checking as human labour</li>
+    <li>Mood board assembly as a differentiator</li>
+    <li>Space planning iteration (replaced by generative tools)</li>
+    <li>Geography as a natural practice boundary</li>
+    <li>The portfolio-at-five-years career model</li>
+  </ul>
+</div>
+
+
+<!-- Lindy summary -->
+<div class="lindy-summary">
+  <h3>The permanent core — the real curriculum</h3>
+  <p>
+    Spatial perception. Light as material. Proportion anchored to the human body. The sensory hierarchy of touch before sight. How furniture is actually made. The budget mix as a design decision. Behavioural observation before formal design. Client psychology — why people hire and why they hesitate. Structural logic. Acoustic honesty. The ability to tell a story about a space that makes someone feel something before they enter it.
+  </p>
+  <p style="margin-top: 20px; font-size: 15px; color: var(--muted);">
+    These are not design principles. They are descriptions of how humans experience the physical world — and how design practice actually functions. Neither changes.
+  </p>
+</div>
+
+
+<footer>
+  Interior Design 101 · 2027 Edition · 10 Modules · Two Tracks (Local & Global) · Synthesised from first principles across AA, RCA, Parsons, RISD, Politecnico di Milano · Not a trend document
+</footer>
+
+</body>
+</html>

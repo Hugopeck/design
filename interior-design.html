@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Studio — Documents</title>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+    :root {
+      --ink: #1a1612;
+      --parchment: #f5f0e8;
+      --warm-mid: #c8b89a;
+      --accent: #8b3a2a;
+      --muted: #7a7065;
+      --surface: #ede8de;
+      --accent-dim: rgba(139, 58, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--ink); }
+
+    body {
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 80px 24px 120px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 72px;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 2px;
+    }
+
+    a.card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--warm-mid);
+      padding: 32px 36px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.18s, background 0.18s;
+      position: relative;
+    }
+
+    a.card:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    a.card:hover .arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .card-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .card-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 560px;
+    }
+
+    .arrow {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      position: absolute;
+      right: 36px;
+      top: 50%;
+      transform: translateX(-6px) translateY(-50%);
+      color: var(--accent);
+      font-size: 20px;
+      opacity: 0;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    footer {
+      margin-top: 80px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="eyebrow">Design Studio</p>
+      <h1>The <em>Documents</em></h1>
+      <p class="tagline">A collection of frameworks, proposals, and curricula for building an AI-native design practice from first principles.</p>
+    </header>
+
+    <div class="grid">
+
+      <a class="card" href="studio-proposal.html">
+        <p class="card-meta">Proposal</p>
+        <h2 class="card-title">A Studio <em>Without Walls</em></h2>
+        <p class="card-desc">An AI-native remote design model that replaces physical proximity with systematic rigour, taste transparency, and proof of outcome — operable from anywhere, at a fraction of the cost of any local designer.</p>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" href="design-pivot-program.html">
+        <p class="card-meta">Program</p>
+        <h2 class="card-title">12 Months to <em>Studio Launch</em></h2>
+        <p class="card-desc">A field manual for a taste-native creative entrepreneur who wants to formalise what she already partly knows, fill the real gaps fast, and launch a billable studio — without a degree, without corporate history, and without a large capital bet.</p>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" href="business-of-design.html">
+        <p class="card-meta">Analysis</p>
+        <h2 class="card-title">The Business of <em>Design</em> is <em>Breaking</em></h2>
+        <p class="card-desc">A first-principles analysis of why interior design cannot scale like software — and exactly what has to change for it to try.</p>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="card" href="interior-design-101.html">
+        <p class="card-meta">Curriculum</p>
+        <h2 class="card-title">The Interior <em>Design Canon</em></h2>
+        <p class="card-desc">A world-class curriculum synthesised from first principles — 10 modules, two tracks, what survives centuries and what the next five years will dissolve.</p>
+        <span class="arrow">→</span>
+      </a>
+
+    </div>
+
+    <footer>2026</footer>
+  </div>
+</body>
+</html>
